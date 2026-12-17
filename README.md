@@ -4,7 +4,7 @@ Android-приложение для заучивания слов из доку�
 
 ## Скачать
 
-**[ReviewCards v.2.apk](https://github.com/Igor-Miheev/review-cards/releases/download/v2.0/ReviewCards%20v.2.apk)** — готовая сборка для Android 7.0+.
+**[ReviewCards v.2.apk](https://github.com/Igor-Miheev/review-cards/releases/download/v2.0/ReviewCards.v.2.apk)** — готовая сборка для Android 7.0+.
 
 Исходный код: [github.com/Igor-Miheev/review-cards](https://github.com/Igor-Miheev/review-cards)
 
