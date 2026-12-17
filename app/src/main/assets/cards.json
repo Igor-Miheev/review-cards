@@ -1,0 +1,667 @@
+[
+  {
+    "ru": "Органические светоизлучающие диоды", 
+    "en": "Organic light-emitting diodes (OLEDs)", 
+    "defRu": "Оптоэлектронные устройства, в которых слой органических полупроводников испускает свет при протекании электрического тока за счёт рекомбинации инжектированных носителей заряда.", 
+    "id": 1, 
+    "defEn": "Optoelectronic devices in which a layer of organic semiconductors emits light when an electric current flows, owing to the recombination of injected charge carriers."
+  }, 
+  {
+    "ru": "Подверженные деградации", 
+    "en": "Prone to degradation effects", 
+    "defRu": "Характеристика материала или устройства, рабочие параметры которых постепенно ухудшаются под действием внешних и внутренних факторов.", 
+    "id": 2, 
+    "defEn": "Describes a material or device whose operating parameters gradually deteriorate under the action of external and internal factors."
+  }, 
+  {
+    "ru": "Углублённое изучение", 
+    "en": "In-depth exploration", 
+    "defRu": "Систематическое изучение объекта с применением комплекса взаимодополняющих методов, направленное на выявление механизмов и закономерностей протекающих процессов.", 
+    "id": 3, 
+    "defEn": "A systematic study of an object using a set of complementary methods, aimed at revealing the mechanisms and regularities of the processes involved."
+  }, 
+  {
+    "ru": "Виды отказов", 
+    "en": "Failure modes", 
+    "defRu": "Совокупность физических и химических процессов, приводящих к утрате устройством заданных характеристик или к его полному выходу из строя.", 
+    "id": 4, 
+    "defEn": "The set of physical and chemical processes that cause a device to lose its specified characteristics or to fail completely."
+  }, 
+  {
+    "ru": "Передовой аналитический метод", 
+    "en": "State-of-the-art analytical technique", 
+    "defRu": "Методика исследования, основанная на новейших достижениях приборостроения и обеспечивающая максимально достижимые чувствительность, разрешение и достоверность результатов.", 
+    "id": 5, 
+    "defEn": "An investigation method based on the latest advances in instrumentation that provides the highest attainable sensitivity, resolution and reliability of results."
+  }, 
+  {
+    "ru": "Методы герметизации; методы инкапсуляции", 
+    "en": "Encapsulation techniques", 
+    "defRu": "Технологические приёмы создания защитных барьеров (плёнок, ламинатов, стеклянных крышек) вокруг устройства для его изоляции от кислорода и влаги.", 
+    "id": 6, 
+    "defEn": "Technological methods of forming protective barriers (films, laminates, glass lids) around a device in order to isolate it from oxygen and moisture."
+  }, 
+  {
+    "ru": "Равномерное диспергирование; равномерное распределение", 
+    "en": "Uniform dispersion", 
+    "defRu": "Распределение частиц или молекул в объёме матрицы без образования агрегатов и локальных областей повышенной концентрации.", 
+    "id": 7, 
+    "defEn": "The distribution of particles or molecules throughout the volume of a matrix without the formation of aggregates or local regions of elevated concentration."
+  }, 
+  {
+    "ru": "Растяжимые подложки", 
+    "en": "Stretchable substrates", 
+    "defRu": "Гибкие полимерные основы, сохраняющие целостность и электрическую функциональность при значительной деформации растяжения.", 
+    "id": 8, 
+    "defEn": "Flexible polymer bases that retain their integrity and electrical functionality under substantial tensile strain."
+  }, 
+  {
+    "ru": "Воспроизведение; копирование", 
+    "en": "Replication", 
+    "defRu": "Повторное получение экспериментального результата или структуры независимым способом для подтверждения его достоверности.", 
+    "id": 9, 
+    "defEn": "The repeated obtaining of an experimental result or structure by an independent route in order to confirm its reliability."
+  }, 
+  {
+    "ru": "Традиционное освещение", 
+    "en": "Conventional lighting", 
+    "defRu": "Источники света, основанные на устоявшихся технологиях: лампы накаливания, люминесцентные и газоразрядные лампы.", 
+    "id": 10, 
+    "defEn": "Light sources based on established technologies, such as incandescent, fluorescent and gas-discharge lamps."
+  }, 
+  {
+    "ru": "Замедлять деградацию; снижать степень деградации", 
+    "en": "Mitigate degradation", 
+    "defRu": "Снижать скорость или степень необратимого ухудшения свойств материала или устройства.", 
+    "id": 11, 
+    "defEn": "To reduce the rate or the extent of irreversible deterioration of the properties of a material or device."
+  }, 
+  {
+    "ru": "Материалы с термически активированной замедленной флуоресценцией", 
+    "en": "Thermally activated delayed fluorescence (TADF) materials", 
+    "defRu": "Эмиссионные материалы, в которых тепловая энергия обеспечивает обратный интеркомбинационный переход триплетных экситонов в синглетное состояние, что позволяет достигать высокой эффективности излучения.", 
+    "id": 12, 
+    "defEn": "Emissive materials in which thermal energy drives reverse intersystem crossing of triplet excitons into the singlet state, enabling efficient light emission."
+  }, 
+  {
+    "ru": "Триплетные экситоны", 
+    "en": "Triplet excitons", 
+    "defRu": "Связанные электронно-дырочные состояния с суммарным спином, равным единице, время жизни которых обычно определяется фосфоресценцией.", 
+    "id": 13, 
+    "defEn": "Bound electron–hole states with a total spin of one whose lifetime is usually governed by phosphorescence."
+  }, 
+  {
+    "ru": "Эмиттеры; светоизлучающие вещества", 
+    "en": "Emitters", 
+    "defRu": "Молекулы или материалы, испускающие фотоны при переходе возбуждённых состояний в основное.", 
+    "id": 14, 
+    "defEn": "Molecules or materials that emit photons when their excited states relax to the ground state."
+  }, 
+  {
+    "ru": "Центры безызлучательной рекомбинации", 
+    "en": "Non-radiative recombination sites", 
+    "defRu": "Локальные дефекты или примеси, в которых электроны и дырки рекомбинируют с выделением тепла, а не света.", 
+    "id": 15, 
+    "defEn": "Local defects or impurities at which electrons and holes recombine releasing heat rather than light."
+  }, 
+  {
+    "ru": "Механизмы внутренней деградации", 
+    "en": "Intrinsic degradation mechanisms", 
+    "defRu": "Процессы ухудшения характеристик, обусловленные собственными свойствами материала и структуры устройства, а не внешними воздействиями.", 
+    "id": 16, 
+    "defEn": "Deterioration processes caused by the inherent properties of the material and of the device structure rather than by external influences."
+  }, 
+  {
+    "ru": "Излучающий слой", 
+    "en": "Emissive layer", 
+    "defRu": "Слой органического светодиода, в котором происходит рекомбинация носителей заряда и образование экситонов, ответственных за излучение света.", 
+    "id": 17, 
+    "defEn": "The layer of an organic light-emitting diode in which charge carriers recombine and form the excitons responsible for light emission."
+  }, 
+  {
+    "ru": "Соседние слои", 
+    "en": "Adjacent layers", 
+    "defRu": "Слои многослойной структуры, непосредственно контактирующие с рассматриваемым слоем и влияющие на перенос заряда и стабильность границы раздела.", 
+    "id": 18, 
+    "defEn": "Layers of a multilayer structure that are in direct contact with a given layer and affect charge transport and the stability of the interface."
+  }, 
+  {
+    "ru": "Легирующие добавки; допанты", 
+    "en": "Dopants", 
+    "defRu": "Вещества, вводимые в небольших количествах в матрицу для направленного изменения её электронных, оптических или транспортных свойств.", 
+    "id": 19, 
+    "defEn": "Substances introduced in small amounts into a host matrix in order to tune its electronic, optical or transport properties."
+  }, 
+  {
+    "ru": "Герметизация; инкапсуляция", 
+    "en": "Encapsulation", 
+    "defRu": "Заключение устройства в защитную оболочку, ограничивающую проникновение кислорода, влаги и механических повреждений.", 
+    "id": 20, 
+    "defEn": "The enclosure of a device in a protective shell that limits the ingress of oxygen, moisture and mechanical damage."
+  }, 
+  {
+    "ru": "Изменения морфологии", 
+    "en": "Morphological changes", 
+    "defRu": "Изменения физической структуры, формы или пространственной организации материала, в том числе кристалличности и фазового разделения.", 
+    "id": 21, 
+    "defEn": "Alterations in the physical structure, shape or spatial organisation of a material, including crystallinity and phase separation."
+  }, 
+  {
+    "ru": "Накопление заряда", 
+    "en": "Charge accumulation", 
+    "defRu": "Образование избыточного объёмного заряда в отдельных областях устройства, искажающего электрическое поле и снижающего эффективность.", 
+    "id": 22, 
+    "defEn": "The build-up of excess space charge in local regions of a device, which distorts the electric field and reduces its efficiency."
+  }, 
+  {
+    "ru": "Параметры аппроксимации", 
+    "en": "Fitting parameters", 
+    "defRu": "Варьируемые величины модели, подбираемые для наилучшего согласия расчётных и экспериментальных данных.", 
+    "id": 23, 
+    "defEn": "Adjustable model quantities chosen so that calculated and experimental data agree as closely as possible."
+  }, 
+  {
+    "ru": "Плотность дефектов", 
+    "en": "Defect density", 
+    "defRu": "Число структурных дефектов, приходящееся на единицу объёма или площади материала.", 
+    "id": 24, 
+    "defEn": "The number of structural defects per unit volume or unit area of a material."
+  }, 
+  {
+    "ru": "Электрические короткие замыкания", 
+    "en": "Electrical short circuits", 
+    "defRu": "Непреднамеренные токовые пути с низким сопротивлением, шунтирующие активную область устройства.", 
+    "id": 25, 
+    "defEn": "Unintended low-resistance current paths that shunt the active region of a device."
+  }, 
+  {
+    "ru": "Накопление газа", 
+    "en": "Gas accumulation", 
+    "defRu": "Образование и скопление газообразных продуктов внутри материала, устройства или замкнутого объёма.", 
+    "id": 26, 
+    "defEn": "The formation and build-up of gaseous products within a material, a device or an enclosed volume."
+  }, 
+  {
+    "ru": "Отслоение катода", 
+    "en": "Cathode delamination", 
+    "defRu": "Отделение катодного слоя от соседнего слоя или подложки вследствие механических напряжений и слабой адгезии.", 
+    "id": 27, 
+    "defEn": "The separation of the cathode layer from an adjacent layer or from the substrate owing to mechanical stress and poor adhesion."
+  }, 
+  {
+    "ru": "Металлические нити", 
+    "en": "Metal filaments", 
+    "defRu": "Тонкие протяжённые металлические образования, прорастающие через слои устройства и создающие токи утечки.", 
+    "id": 28, 
+    "defEn": "Thin elongated metallic structures that grow through the layers of a device and create leakage currents."
+  }, 
+  {
+    "ru": "Способность к самовосстановлению", 
+    "en": "Self-healing behavior", 
+    "defRu": "Способность материала или устройства частично или полностью восстанавливать свои свойства после повреждения.", 
+    "id": 29, 
+    "defEn": "The ability of a material or device to recover some or all of its properties after damage."
+  }, 
+  {
+    "ru": "Испускать свет", 
+    "en": "Emit light", 
+    "defRu": "Выделять энергию в виде фотонов при переходе возбуждённой системы в состояние с меньшей энергией.", 
+    "id": 30, 
+    "defEn": "To release energy in the form of photons when an excited system relaxes to a state of lower energy."
+  }, 
+  {
+    "ru": "Проникновение воды", 
+    "en": "Water penetration", 
+    "defRu": "Диффузия молекул воды внутрь материала или устройства через поры, микротрещины и границы раздела.", 
+    "id": 31, 
+    "defEn": "The diffusion of water molecules into a material or device through pores, microcracks and interfaces."
+  }, 
+  {
+    "ru": "Стабильные органические устройства", 
+    "en": "Stable organic devices", 
+    "defRu": "Приборы на основе органических материалов, сохраняющие рабочие характеристики в течение заданного срока эксплуатации.", 
+    "id": 32, 
+    "defEn": "Devices based on organic materials that retain their operating characteristics over a specified service lifetime."
+  }, 
+  {
+    "ru": "Герметизация; инкапсуляция", 
+    "en": "Encapsulation", 
+    "defRu": "Заключение устройства в защитную оболочку, ограничивающую проникновение кислорода, влаги и механических повреждений.", 
+    "id": 33, 
+    "defEn": "The enclosure of a device in a protective shell that limits the ingress of oxygen, moisture and mechanical damage."
+  }, 
+  {
+    "ru": "Профилактическая мера", 
+    "en": "Preventive measure", 
+    "defRu": "Заранее предпринимаемое действие, направленное на предотвращение проблемы или снижение вероятности её возникновения.", 
+    "id": 34, 
+    "defEn": "An action taken in advance to avoid a problem or to reduce the probability of its occurrence."
+  }, 
+  {
+    "ru": "Миграция металла", 
+    "en": "Metal migration", 
+    "defRu": "Перемещение атомов или ионов металла под действием электрического поля и температуры, приводящее к деградации контактов.", 
+    "id": 35, 
+    "defEn": "The movement of metal atoms or ions under the action of an electric field and temperature, which leads to degradation of contacts."
+  }, 
+  {
+    "ru": "Адгезия", 
+    "en": "Adhesion", 
+    "defRu": "Притяжение и сцепление между контактирующими поверхностями разных материалов на границе раздела.", 
+    "id": 36, 
+    "defEn": "The attraction and bonding between the contacting surfaces of different materials at an interface."
+  }, 
+  {
+    "ru": "Сопротивление на квадрат", 
+    "en": "Sheet resistance", 
+    "defRu": "Сопротивление тонкой проводящей плёнки току, протекающему в её плоскости, отнесённое к единице площади (квадрату поверхности).", 
+    "id": 37, 
+    "defEn": "The resistance of a thin conducting film to a current flowing in its plane, normalised per square of surface."
+  }, 
+  {
+    "ru": "Отслоение катода", 
+    "en": "Cathode delamination", 
+    "defRu": "Отделение катодного слоя от соседнего слоя или подложки вследствие механических напряжений и слабой адгезии.", 
+    "id": 38, 
+    "defEn": "The separation of the cathode layer from an adjacent layer or from the substrate owing to mechanical stress and poor adhesion."
+  }, 
+  {
+    "ru": "Вакуумная камера", 
+    "en": "Vacuum chamber", 
+    "defRu": "Герметичный объём, в котором давление газа понижено до уровня, обеспечивающего большой свободный пробег частиц.", 
+    "id": 39, 
+    "defEn": "A sealed volume in which the gas pressure is reduced to a level that provides a long mean free path of particles."
+  }, 
+  {
+    "ru": "Деградация устройства", 
+    "en": "Device degradation", 
+    "defRu": "Постепенное ухудшение свойств или рабочих характеристик прибора в процессе эксплуатации.", 
+    "id": 40, 
+    "defEn": "The gradual deterioration of the properties or performance of a device during operation."
+  }, 
+  {
+    "ru": "Кулоновская деградация", 
+    "en": "Coulombic decay", 
+    "defRu": "Снижение характеристик устройства, связанное с накоплением объёмного заряда и кулоновским взаимодействием носителей заряда.", 
+    "id": 41, 
+    "defEn": "A decline in device performance associated with the accumulation of space charge and with the Coulombic interaction of charge carriers."
+  }, 
+  {
+    "ru": "Процесс излучения света", 
+    "en": "Light-emitting process", 
+    "defRu": "Последовательность стадий (инжекция, транспорт, рекомбинация, излучательный переход), приводящая к испусканию фотонов.", 
+    "id": 42, 
+    "defEn": "The sequence of stages (injection, transport, recombination, radiative transition) that results in the emission of photons."
+  }, 
+  {
+    "ru": "Подверженный; восприимчивый", 
+    "en": "Susceptible", 
+    "defRu": "Легко испытывающий воздействие или повреждение под влиянием определённых факторов и условий.", 
+    "id": 43, 
+    "defEn": "Easily affected or damaged by particular influences or conditions."
+  }, 
+  {
+    "ru": "Водяной пар", 
+    "en": "Water vapors", 
+    "defRu": "Вода в газообразном состоянии, являющаяся одной из основных причин химической деградации влагочувствительных устройств.", 
+    "id": 44, 
+    "defEn": "Water in the gaseous state, which is a major cause of chemical degradation of moisture-sensitive devices."
+  }, 
+  {
+    "ru": "Подвергаться коррозии; разрушать коррозией", 
+    "en": "Corrode", 
+    "defRu": "Постепенно разрушаться или вызывать разрушение материала в результате химических или электрохимических реакций.", 
+    "id": 45, 
+    "defEn": "To undergo, or to cause, gradual material damage through chemical or electrochemical reactions."
+  }, 
+  {
+    "ru": "Коррозия сетки", 
+    "en": "Grid corrosion", 
+    "defRu": "Химическое или электрохимическое разрушение металлической сетчатой структуры (токосъёмного электрода).", 
+    "id": 46, 
+    "defEn": "The chemical or electrochemical deterioration of a metallic grid structure, such as a current-collecting electrode."
+  }, 
+  {
+    "ru": "Чувствительность к влаге", 
+    "en": "Susceptibility to moisture", 
+    "defRu": "Склонность материала или устройства к ухудшению свойств под действием влаги.", 
+    "id": 47, 
+    "defEn": "The tendency of a material or device to deteriorate under the action of moisture."
+  }, 
+  {
+    "ru": "Резистивные потери", 
+    "en": "Resistive losses", 
+    "defRu": "Потери электрической энергии, обусловленные омическим сопротивлением элементов устройства и рассеиваемые в виде тепла.", 
+    "id": 48, 
+    "defEn": "Electrical energy losses caused by the ohmic resistance of device elements and dissipated as heat."
+  }, 
+  {
+    "ru": "Столкновение электронов", 
+    "en": "Collision of electrons", 
+    "defRu": "Взаимодействие носителей заряда, при котором происходит обмен энергией и импульсом и ограничивается их подвижность.", 
+    "id": 49, 
+    "defEn": "An interaction of charge carriers involving exchange of energy and momentum, which limits their mobility."
+  }, 
+  {
+    "ru": "Галогенидные перовскитные материалы", 
+    "en": "Perovskite halide materials", 
+    "defRu": "Соединения со структурой перовскита ABX3, в которых роль X играет галогенид-ион; обладают высокой подвижностью носителей заряда и интенсивной люминесценцией.", 
+    "id": 50, 
+    "defEn": "Compounds with the ABX3 perovskite structure in which X is a halide ion; they exhibit high carrier mobility and intense luminescence."
+  }, 
+  {
+    "ru": "Ухудшение состояния; разрушение", 
+    "en": "Deterioration", 
+    "defRu": "Процесс снижения качества, состояния или рабочих характеристик материала либо изделия.", 
+    "id": 51, 
+    "defEn": "The process of decline in the condition, quality or performance of a material or product."
+  }, 
+  {
+    "ru": "Внутримолекулярная циклизация", 
+    "en": "Intramolecular cyclization", 
+    "defRu": "Химическая реакция, в которой атомы одной и той же молекулы замыкаются в новое кольцо.", 
+    "id": 52, 
+    "defEn": "A chemical reaction in which atoms of the same molecule close into a new ring."
+  }, 
+  {
+    "ru": "Дырочно-блокирующий слой", 
+    "en": "Hole-blocking layer", 
+    "defRu": "Слой, ограничивающий перенос дырок и способствующий локализации носителей заряда в излучающей области.", 
+    "id": 53, 
+    "defEn": "A layer that restricts hole transport and thereby helps to confine charge carriers within the emissive region."
+  }, 
+  {
+    "ru": "Процессы, индуцированные экситонами", 
+    "en": "Exciton-induced processes", 
+    "defRu": "Физические и химические превращения, инициируемые энергией экситонов или продуктами их распада.", 
+    "id": 54, 
+    "defEn": "Physical and chemical transformations initiated by the energy of excitons or by the products of their dissociation."
+  }, 
+  {
+    "ru": "Образование центров тушения люминесценции", 
+    "en": "Formation of quenchers", 
+    "defRu": "Генерация частиц или дефектов, снижающих эффективность люминесценции за счёт безызлучательного переноса энергии.", 
+    "id": 55, 
+    "defEn": "The generation of species or defects that lower the luminescence efficiency through non-radiative energy transfer."
+  }, 
+  {
+    "ru": "Утечка электронов", 
+    "en": "Electron leakage", 
+    "defRu": "Нежелательный перенос электронов за пределы заданной области устройства.", 
+    "id": 56, 
+    "defEn": "The unintended transport of electrons out of the intended region of a device."
+  }, 
+  {
+    "ru": "Нанесённый методом центрифугирования", 
+    "en": "Spin-coated", 
+    "defRu": "Характеристика тонкой плёнки, полученной распределением раствора на подложке, вращающейся с высокой скоростью.", 
+    "id": 57, 
+    "defEn": "Describes a thin film obtained by spreading a solution over a substrate rotating at high speed."
+  }, 
+  {
+    "ru": "Плёнки органических полупроводников, нанесённые ракельным методом", 
+    "en": "Blade-coated organic semiconductor films", 
+    "defRu": "Слои органических полупроводников, формируемые распределением раствора движущимся лезвием по подложке.", 
+    "id": 58, 
+    "defEn": "Layers of organic semiconductors formed by spreading a solution with a moving blade over a substrate."
+  }, 
+  {
+    "ru": "Избыточный электрический заряд", 
+    "en": "Excessive charge", 
+    "defRu": "Количество электрического заряда, превышающее необходимое для нормальной работы устройства.", 
+    "id": 59, 
+    "defEn": "An amount of electric charge greater than that required for normal operation of a device."
+  }, 
+  {
+    "ru": "Центры безызлучательной рекомбинации", 
+    "en": "Nonradiative recombination centers", 
+    "defRu": "Дефекты или примеси, в которых рекомбинация носителей завершается выделением тепла вместо излучения света.", 
+    "id": 60, 
+    "defEn": "Defects or impurities at which carrier recombination releases heat instead of light."
+  }, 
+  {
+    "ru": "Защищать; экранировать", 
+    "en": "To shield", 
+    "defRu": "Ослаблять или блокировать нежелательное внешнее воздействие (электрическое поле, излучение, влагу) с помощью барьерного слоя.", 
+    "id": 61, 
+    "defEn": "To attenuate or block an unwanted external influence, such as an electric field, radiation or moisture, by means of a barrier layer."
+  }, 
+  {
+    "ru": "Пассивация", 
+    "en": "Passivation", 
+    "defRu": "Обработка поверхности, снижающая её реакционную способность и деактивирующая поверхностные дефекты и ловушки.", 
+    "id": 62, 
+    "defEn": "A surface treatment that lowers surface reactivity and deactivates surface defects and trapping states."
+  }, 
+  {
+    "ru": "Постоянные дипольные моменты", 
+    "en": "Permanent dipole moments", 
+    "defRu": "Величины, характеризующие собственное разделение положительного и отрицательного зарядов в молекуле.", 
+    "id": 63, 
+    "defEn": "Quantities that characterise the intrinsic separation of positive and negative charge within a molecule."
+  }, 
+  {
+    "ru": "Эффективность вывода света", 
+    "en": "Outcoupling efficiency", 
+    "defRu": "Доля фотонов, образовавшихся внутри устройства и вышедших из него в окружающую среду.", 
+    "id": 64, 
+    "defEn": "The fraction of the photons generated inside a device that escape from it into the surrounding medium."
+  }, 
+  {
+    "ru": "Переориентация молекулярных диполей", 
+    "en": "Molecular dipole reorientation", 
+    "defRu": "Изменение направления дипольных моментов молекул относительно подложки или внешнего поля.", 
+    "id": 65, 
+    "defEn": "A change in the direction of molecular dipole moments relative to the substrate or to an external field."
+  }, 
+  {
+    "ru": "Снижение восприимчивости; снижение уязвимости", 
+    "en": "Reducing susceptibility", 
+    "defRu": "Уменьшение склонности материала или устройства к повреждению под действием неблагоприятных факторов.", 
+    "id": 66, 
+    "defEn": "Making a material or device less prone to damage under the action of adverse factors."
+  }, 
+  {
+    "ru": "Избирательное дейтерирование", 
+    "en": "Targeted deuteration", 
+    "defRu": "Замещение атомов водорода на дейтерий в выбранных положениях молекулы для повышения стабильности химических связей.", 
+    "id": 67, 
+    "defEn": "The replacement of hydrogen atoms by deuterium at selected positions of a molecule in order to enhance the stability of chemical bonds."
+  }, 
+  {
+    "ru": "Защитные слои; экранирующие слои", 
+    "en": "Shielding layers", 
+    "defRu": "Слои, предназначенные для блокирования или ослабления нежелательных внешних воздействий.", 
+    "id": 68, 
+    "defEn": "Layers designed to block or attenuate unwanted external influences."
+  }, 
+  {
+    "ru": "Утечки электрического тока в…", 
+    "en": "Electrical leakages in", 
+    "defRu": "Нежелательные электрические токи, протекающие через области или пути, не предназначенные для рабочего тока.", 
+    "id": 69, 
+    "defEn": "Unintended electric currents flowing through regions or pathways that are not designed to carry the operating current."
+  }, 
+  {
+    "ru": "Коэффициент теплового расширения", 
+    "en": "Thermal expansion coefficient", 
+    "defRu": "Величина, характеризующая относительное изменение размеров материала при изменении температуры на один градус.", 
+    "id": 70, 
+    "defEn": "A quantity describing the relative change in the dimensions of a material per unit change of temperature."
+  }, 
+  {
+    "ru": "Расслоение; отслоение", 
+    "en": "Delamination", 
+    "defRu": "Разделение слоёв многослойного материала или устройства по границе раздела.", 
+    "id": 71, 
+    "defEn": "The separation of layers in a multilayer material or device along an interface."
+  }, 
+  {
+    "ru": "Пластичность при растяжении", 
+    "en": "Ductility", 
+    "defRu": "Способность материала к пластической деформации при растяжении без разрушения.", 
+    "id": 72, 
+    "defEn": "The ability of a material to undergo plastic deformation under tension without fracture."
+  }, 
+  {
+    "ru": "Неблагоприятные последствия; вредные воздействия", 
+    "en": "Detrimental effects", 
+    "defRu": "Воздействия, вызывающие повреждение или снижение качества, стабильности и рабочих характеристик материала либо устройства.", 
+    "id": 73, 
+    "defEn": "Effects that cause damage or reduce the quality, stability or performance of a material or device."
+  }, 
+  {
+    "ru": "Неоднородность яркости", 
+    "en": "Brightness inhomogeneity", 
+    "defRu": "Неравномерное распределение яркости по излучающей поверхности источника света.", 
+    "id": 74, 
+    "defEn": "A non-uniform distribution of brightness across the emitting surface of a light source."
+  }, 
+  {
+    "ru": "Галогенсодержащие соединения", 
+    "en": "Halogenated compounds", 
+    "defRu": "Соединения, в химической структуре которых присутствует один или несколько атомов галогена.", 
+    "id": 75, 
+    "defEn": "Compounds containing one or more halogen atoms in their chemical structure."
+  }, 
+  {
+    "ru": "Воспроизводимость", 
+    "en": "Reproducibility", 
+    "defRu": "Степень совпадения результатов, получаемых при повторении исследования в тех же условиях, в том числе другим оператором или на другом оборудовании.", 
+    "id": 76, 
+    "defEn": "The degree of agreement between results obtained when a study is repeated under the same conditions, including by another operator or on other equipment."
+  }, 
+  {
+    "ru": "Методы пескоструйной обработки", 
+    "en": "Sandblasting techniques", 
+    "defRu": "Способы обработки поверхности высокоскоростным потоком абразивных частиц для её очистки или создания шероховатости.", 
+    "id": 77, 
+    "defEn": "Surface-treatment methods that use a high-speed stream of abrasive particles for cleaning or roughening a surface."
+  }, 
+  {
+    "ru": "Температура стеклования", 
+    "en": "Glass transition temperature", 
+    "defRu": "Температура, при которой аморфный полимер переходит из стеклообразного в высокоэластическое состояние.", 
+    "id": 78, 
+    "defEn": "The temperature at which an amorphous polymer changes from the glassy to the rubbery (highly elastic) state."
+  }, 
+  {
+    "ru": "Плотность сквозных микродефектов", 
+    "en": "Pinhole density", 
+    "defRu": "Число малых сквозных отверстий в плёнке или покрытии, приходящееся на единицу площади.", 
+    "id": 79, 
+    "defEn": "The number of small through-holes in a film or coating per unit area."
+  }, 
+  {
+    "ru": "Скорость осаждения; скорость нанесения", 
+    "en": "Deposition rate", 
+    "defRu": "Количество или толщина материала, наносимого на поверхность за единицу времени.", 
+    "id": 80, 
+    "defEn": "The amount or thickness of material deposited on a surface per unit time."
+  }, 
+  {
+    "ru": "На месте; непосредственно в исследуемой системе", 
+    "en": "In situ", 
+    "defRu": "Выполняемый или наблюдаемый непосредственно в исходном месте, в самой исследуемой системе, без извлечения образца.", 
+    "id": 81, 
+    "defEn": "Performed or observed in the original location, directly within the system under study, without removing the sample."
+  }, 
+  {
+    "ru": "Продувка", 
+    "en": "Purging", 
+    "defRu": "Удаление нежелательных газов или паров из системы путём пропускания через неё инертного газа.", 
+    "id": 82, 
+    "defEn": "The removal of unwanted gases or vapours from a system by passing an inert gas through it."
+  }, 
+  {
+    "ru": "Хелатные молекулы; молекулы хелатных комплексов", 
+    "en": "Chelate molecules", 
+    "defRu": "Молекулы, в которых лиганд связывается с одним и тем же ионом металла через два или более донорных атома, образуя кольцо.", 
+    "id": 83, 
+    "defEn": "Molecules in which a ligand binds to the same metal ion through two or more donor atoms, thereby forming a ring."
+  }, 
+  {
+    "ru": "Передовые аналитические подходы", 
+    "en": "Cutting-edge analytical approaches", 
+    "defRu": "Методики, основанные на новейших разработках и обеспечивающие исследование объектов на современном уровне чувствительности и разрешения.", 
+    "id": 84, 
+    "defEn": "Methods based on the latest developments that investigate objects at the modern level of sensitivity and resolution."
+  }, 
+  {
+    "ru": "Импедансная спектроскопия", 
+    "en": "Impedance spectroscopy", 
+    "defRu": "Метод исследования, основанный на измерении комплексного электрического импеданса системы в широком диапазоне частот.", 
+    "id": 85, 
+    "defEn": "A technique based on measuring the complex electrical impedance of a system over a wide frequency range."
+  }, 
+  {
+    "ru": "Атомно-силовая микроскопия", 
+    "en": "Atomic force microscopy", 
+    "defRu": "Метод исследования поверхности путём регистрации сил взаимодействия между зондом и образцом.", 
+    "id": 86, 
+    "defEn": "A technique that maps a surface by recording the interaction forces between a probe and the sample."
+  }, 
+  {
+    "ru": "Сканирующая туннельная микроскопия", 
+    "en": "Scanning tunneling microscopy", 
+    "defRu": "Метод визуализации проводящей или полупроводящей поверхности по туннельному току между зондом и образцом.", 
+    "id": 87, 
+    "defEn": "A technique that images a conducting or semiconducting surface by means of the tunnelling current between a probe and the sample."
+  }, 
+  {
+    "ru": "Сканирующая фотоэлектронная микроскопия", 
+    "en": "Scanning photoelectron microscopy", 
+    "defRu": "Метод картирования состава и химического состояния поверхности по энергиям фотоэлектронов, возбуждаемых сфокусированным рентгеновским пучком.", 
+    "id": 88, 
+    "defEn": "A technique that maps surface composition and chemical state from the energies of photoelectrons excited by a focused X-ray beam."
+  }, 
+  {
+    "ru": "Коэффициент пропускания", 
+    "en": "Transmittance", 
+    "defRu": "Отношение мощности излучения, прошедшего через образец, к мощности падающего излучения.", 
+    "id": 89, 
+    "defEn": "The ratio of the radiant power transmitted through a sample to the incident radiant power."
+  }, 
+  {
+    "ru": "Метод, чувствительный к поверхности", 
+    "en": "Surface-sensitive method", 
+    "defRu": "Аналитический метод, получающий информацию преимущественно из приповерхностного слоя образца.", 
+    "id": 90, 
+    "defEn": "An analytical method that obtains information mainly from the near-surface layer of a sample."
+  }, 
+  {
+    "ru": "Времяпролётная вторично-ионная масс-спектрометрия", 
+    "en": "Time-of-flight secondary ion mass spectrometry", 
+    "defRu": "Метод анализа поверхности, в котором вторичные ионы идентифицируются по времени их пролёта.", 
+    "id": 91, 
+    "defEn": "A surface-analysis technique in which secondary ions are identified by their flight time."
+  }, 
+  {
+    "ru": "Инфракрасная спектроскопия с преобразованием Фурье", 
+    "en": "Fourier transform infrared spectroscopy", 
+    "defRu": "Метод получения инфракрасного спектра путём Фурье-преобразования интерферограммы, измеренной с помощью интерферометра.", 
+    "id": 92, 
+    "defEn": "A technique that produces an infrared spectrum by Fourier-transforming an interferogram measured with an interferometer."
+  }, 
+  {
+    "ru": "Высокоэффективная жидкостная хроматография", 
+    "en": "High-performance liquid chromatography", 
+    "defRu": "Метод разделения, в котором жидкая подвижная фаза под высоким давлением продавливается через колонку с неподвижной фазой.", 
+    "id": 93, 
+    "defEn": "A separation technique in which a liquid mobile phase is driven under high pressure through a column containing a stationary phase."
+  }, 
+  {
+    "ru": "Гель-проникающая хроматография", 
+    "en": "Gel permeation chromatography", 
+    "defRu": "Эксклюзионный метод разделения растворённых молекул по их гидродинамическому размеру с использованием пористой неподвижной фазы.", 
+    "id": 94, 
+    "defEn": "A size-exclusion technique that separates dissolved molecules according to their hydrodynamic size using a porous stationary phase."
+  }, 
+  {
+    "ru": "Препятствия; затруднения", 
+    "en": "Obstacles", 
+    "defRu": "Факторы или условия, затрудняющие продвижение к цели или замедляющие достижение результата.", 
+    "id": 95, 
+    "defEn": "Factors or conditions that hinder progress or make a goal harder to achieve."
+  }
+]

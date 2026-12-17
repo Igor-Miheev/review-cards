@@ -1,0 +1,11 @@
+tools/
+build/
+*.keystore
+*.log
+*.png
+*.idsig
+probe*.txt
+install_exit.txt
+build_exit.txt
+chrome_test.log
+gh_login_snapshot.log

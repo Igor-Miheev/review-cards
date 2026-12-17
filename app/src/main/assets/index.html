@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#F6F4FF">
+<title>Review Cards</title>
+<style>
+  :root {
+    --bg: #f6f4ff;
+    --ink: #211a3e;
+    --muted: #77708f;
+    --line: #e4dff5;
+    --accent: #6c4dff;
+    --accent-deep: #2a1d73;
+    --teal: #0e9288;
+    --coral: #d95a4e;
+    --white: #ffffff;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background:
+      radial-gradient(700px 420px at 100% -10%, rgba(108, 77, 255, .13), transparent 62%),
+      radial-gradient(520px 360px at -10% 32%, rgba(0, 179, 164, .10), transparent 65%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button { font: inherit; }
+  button:focus-visible, .card:focus-visible { outline: 3px solid rgba(108, 77, 255, .42); outline-offset: 3px; }
+  .app {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 16px 26px;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 2px 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 14px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    color: #fff; font-weight: 900; font-size: 15px; letter-spacing: .04em;
+    background: linear-gradient(145deg, #8168ff, #5338db);
+    box-shadow: 0 8px 20px rgba(83, 56, 219, .28);
+  }
+  .brand h1 { margin: 0; font-size: 18px; line-height: 1.15; letter-spacing: -.02em; }
+  .brand p { margin: 3px 0 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+  .import-btn {
+    flex: 0 0 auto; border: 1px solid var(--line); border-radius: 14px;
+    background: rgba(255, 255, 255, .86); color: var(--accent);
+    font-weight: 800; font-size: 12.5px; padding: 10px 12px; cursor: pointer;
+    box-shadow: 0 5px 16px rgba(67, 48, 150, .08);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .import-btn span { font-size: 15px; margin-right: 2px; }
+  .import-btn:active { transform: scale(.97); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat {
+    background: rgba(255, 255, 255, .74);
+    border: 1px solid rgba(228, 223, 245, .95);
+    border-radius: 16px; padding: 9px 8px 8px; text-align: center;
+  }
+  .stat-value { display: block; font-size: 21px; font-weight: 850; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat-label { display: block; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+  .stat.known .stat-value { color: var(--teal); }
+  .stat.again .stat-value { color: var(--coral); }
+  .mode-row { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+  .segmented {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 4px; border-radius: 16px; background: #eae6f8; border: 1px solid #e1dcf4;
+  }
+  .seg-btn {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    border: 0; border-radius: 12px; background: transparent; color: #6e6788;
+    padding: 9px 8px; font-size: 12.5px; cursor: pointer; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .seg-btn b { font-size: 13.5px; font-weight: 850; letter-spacing: .02em; }
+  .seg-btn span { font-size: 11.5px; opacity: .8; }
+  .seg-btn.active { background: #fff; color: var(--accent-deep); box-shadow: 0 3px 10px rgba(49, 32, 130, .12); }
+  .icon-btn {
+    width: 46px; height: 44px; flex: 0 0 auto; border-radius: 14px; cursor: pointer;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, .86);
+    color: var(--accent-deep); font-size: 20px; font-weight: 700;
+    box-shadow: 0 5px 16px rgba(67, 48, 150, .07);
+  }
+  .icon-btn:active { transform: scale(.96); }
+  .mode-hint { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); min-height: 17px; }
+  .progress-block { margin-top: 11px; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+  .progress-meta span:first-child { color: #4f4869; font-weight: 700; }
+  .progress-track { height: 7px; border-radius: 999px; background: #e7e2f7; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6c4dff, #00b3a4); transition: width .35s ease; }
+  .scene {
+    height: clamp(390px, 54vh, 540px);
+    margin-top: 11px;
+    perspective: 1400px;
+    -webkit-perspective: 1400px;
+  }
+  .card {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+    transition: transform .62s cubic-bezier(.2, .75, .25, 1);
+    cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  body.no-anim .card { transition: none !important; }
+  .card-face {
+    position: absolute; inset: 0; border-radius: 28px; overflow: hidden;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    display: flex; flex-direction: column; padding: 20px;
+    box-shadow: 0 18px 44px rgba(62, 43, 150, .19), 0 3px 9px rgba(44, 29, 110, .10);
+  }
+  .card-front {
+    color: #fff;
+    background:
+      radial-gradient(240px 220px at 100% 0%, rgba(255, 255, 255, .17), transparent 70%),
+      linear-gradient(145deg, #7255ff 0%, #5a3de6 46%, #34219e 100%);
+  }
+  .front-orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(.2px); }
+  .orb-a { width: 190px; height: 190px; right: -72px; bottom: -82px; background: radial-gradient(circle at 35% 30%, rgba(0, 220, 196, .42), rgba(0, 180, 164, .05) 67%, transparent 72%); }
+  .orb-b { width: 135px; height: 135px; left: -54px; top: 95px; background: radial-gradient(circle at 60% 40%, rgba(255, 167, 128, .24), transparent 68%); }
+  .face-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; z-index: 2; flex: 0 0 auto; }
+  .pill {
+    display: inline-flex; align-items: center; min-height: 27px; padding: 5px 10px;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25);
+    background: rgba(255, 255, 255, .14); color: inherit;
+    font-size: 9.5px; font-weight: 850; letter-spacing: .105em; text-transform: uppercase;
+  }
+  .pill-dark { background: #f0ecff; border-color: transparent; color: var(--accent); }
+  .card-index { font-size: 11px; font-weight: 800; opacity: .62; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .front-body { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8px 3px; }
+  .front-kicker { font-size: 10.5px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; opacity: .68; margin-bottom: 11px; }
+  .front-term { width: 100%; max-height: 100%; overflow-y: auto; font-size: clamp(30px, 6.8vw, 43px); line-height: 1.12; font-weight: 850; letter-spacing: -.028em; overflow-wrap: anywhere; text-wrap: balance; }
+  .front-term.term-long { font-size: clamp(24px, 5.2vw, 34px); line-height: 1.15; letter-spacing: -.018em; }
+  .front-term.term-xlong { font-size: clamp(20px, 4.4vw, 28px); line-height: 1.2; letter-spacing: -.012em; }
+  .flip-hint {
+    position: relative; z-index: 2; flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+    padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .16);
+    font-size: 11.5px; font-weight: 600; opacity: .88;
+  }
+  .tap-icon { width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .15); font-size: 14px; }
+  .card-back { background: #fff; color: var(--ink); transform: rotateY(180deg); padding: 20px 20px 13px; }
+  .scroll-cue {
+    display: none; align-self: center; align-items: center; gap: 5px;
+    margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+    background: #f0ecff; color: var(--accent); border: 1px solid #e2dbff;
+    font-size: 10px; font-weight: 750; line-height: 1.2; white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .card-back.can-scroll:not(.at-end) .scroll-cue { display: inline-flex; }
+  .back-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; margin-top: 10px; padding-right: 4px; padding-bottom: 8px;
+    overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+    user-select: text; -webkit-user-select: text;
+  }
+  .back-scroll::-webkit-scrollbar { width: 5px; }
+  .back-scroll::-webkit-scrollbar-thumb { background: #d9d2ef; border-radius: 999px; }
+  .answer-block { padding: 0 2px; }
+  .answer-primary { background: #f5f2ff; border: 1px solid #e8e1ff; border-radius: 18px; padding: 13px 15px 14px; }
+  .block-label { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 9.5px; font-weight: 850; letter-spacing: .105em; text-transform: uppercase; color: #837ca0; }
+  .answer-term { font-size: clamp(21px, 4.8vw, 29px); line-height: 1.22; font-weight: 850; letter-spacing: -.018em; color: var(--accent-deep); overflow-wrap: anywhere; }
+  .answer-term.term-long { font-size: clamp(18px, 4.0vw, 24px); }
+  .divider { height: 1px; background: #ece8f7; margin: 13px 2px; }
+  .def-text { padding: 0 2px; font-size: 14px; line-height: 1.55; color: #37314f; overflow-wrap: anywhere; }
+  .def-en { color: #554f6f; font-family: Georgia, "Times New Roman", serif; font-size: 14.2px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+  .dot-ru { background: #ff8a65; }
+  .dot-en { background: var(--accent); }
+  .back-foot { flex: 0 0 auto; padding-top: 9px; text-align: center; font-size: 10px; color: #9a94b3; }
+  .actions { margin-top: 14px; }
+  .grade-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grade-btn {
+    display: flex; align-items: center; gap: 9px; min-width: 0;
+    border-radius: 16px; padding: 10px 11px; cursor: pointer; text-align: left;
+    background: #fff; border: 1px solid var(--line);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .grade-btn:active { transform: scale(.98); }
+  .grade-btn.again { background: #fff6f4; border-color: #ffd9d3; color: #b4483f; }
+  .grade-btn.known { background: #f0fbf9; border-color: #c9f0e9; color: #08766d; }
+  .grade-btn.active { box-shadow: 0 0 0 2px currentColor inset; }
+  .grade-icon { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 12px; display: grid; place-items: center; font-size: 18px; font-weight: 900; }
+  .grade-btn.again .grade-icon { background: #ffe5e0; }
+  .grade-btn.known .grade-icon { background: #d3f7f0; }
+  .grade-btn b { display: block; font-size: 13.5px; line-height: 1.15; white-space: nowrap; }
+  .grade-btn small { display: block; margin-top: 2px; font-size: 9.5px; line-height: 1.2; color: #8b849f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 108px; }
+  .nav-row { display: grid; grid-template-columns: 50px 1fr 50px; gap: 9px; margin-top: 9px; }
+  .nav-btn {
+    height: 48px; border-radius: 15px; border: 1px solid var(--line); background: #fff;
+    color: var(--accent-deep); font-size: 20px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 5px 14px rgba(67, 48, 150, .06);
+  }
+  .nav-btn:active { transform: scale(.96); }
+  .flip-btn {
+    height: 48px; border: 0; border-radius: 15px; cursor: pointer;
+    background: linear-gradient(135deg, #2f217e, #5538d7); color: #fff;
+    font-size: 13.5px; font-weight: 800; letter-spacing: -.005em;
+    box-shadow: 0 9px 22px rgba(55, 36, 150, .24);
+  }
+  .flip-btn span { display: inline-block; margin-right: 5px; font-size: 15px; }
+  .flip-btn:active { transform: scale(.985); }
+  .footer-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px; margin-top: 10px; color: #948eaa; }
+  .footer-dot { font-size: 10px; opacity: .55; }
+  .text-btn { border: 0; background: transparent; color: #827b9d; font-size: 11px; padding: 7px 8px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; z-index: 120;
+    max-width: calc(100vw - 36px); padding: 10px 16px; border-radius: 999px;
+    background: #211848; color: #fff; font-size: 12.5px; font-weight: 600; text-align: center;
+    box-shadow: 0 12px 30px rgba(20, 12, 60, .3);
+    opacity: 0; transform: translate(-50%, 16px); pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .modal { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: 24px; background: rgba(24, 16, 62, .46); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+  .modal[hidden] { display: none; }
+  .modal-card { width: 100%; max-width: 300px; padding: 26px 22px 22px; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 24px 60px rgba(14, 8, 48, .3); }
+  .spinner { width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #e7e1fb; border-top-color: var(--accent); animation: spin .8s linear infinite; }
+  .modal-title { font-size: 15px; font-weight: 800; }
+  .modal-text { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-height: 720px) {
+    .mode-hint { display: none; }
+    .scene { height: clamp(350px, 49vh, 470px); margin-top: 9px; }
+    .topbar { padding-bottom: 8px; }
+    .actions { margin-top: 10px; }
+  }
+  @media (min-width: 560px) {
+    .app { padding-left: 22px; padding-right: 22px; }
+    .brand h1 { font-size: 20px; }
+    .front-term { font-size: clamp(34px, 5vw, 46px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .progress-fill, .toast, .import-btn, .grade-btn, .nav-btn, .flip-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">RC</div>
+      <div>
+        <h1>Review Cards</h1>
+        <p id="deckSubtitle">Слова из ревью · Михеев</p>
+      </div>
+    </div>
+    <button class="import-btn" id="importBtn" type="button"><span>＋</span>Импорт .docx</button>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Статистика">
+      <div class="stat"><span class="stat-value" id="totalCount">0</span><span class="stat-label">в колоде</span></div>
+      <div class="stat known"><span class="stat-value" id="knownCount">0</span><span class="stat-label">знаю</span></div>
+      <div class="stat again"><span class="stat-value" id="againCount">0</span><span class="stat-label">повторить</span></div>
+    </section>
+
+    <div class="mode-row">
+      <div class="segmented" role="tablist" aria-label="Режим карточек">
+        <button class="seg-btn active" id="modeEn" data-mode="en-ru" type="button" role="tab" aria-selected="true"><b>EN</b><span>→ RU</span></button>
+        <button class="seg-btn" id="modeRu" data-mode="ru-en" type="button" role="tab" aria-selected="false"><b>RU</b><span>→ EN</span></button>
+      </div>
+      <button class="icon-btn" id="shuffleBtn" type="button" title="Перемешать карточки" aria-label="Перемешать карточки">⇄</button>
+    </div>
+    <p class="mode-hint" id="modeHint"></p>
+
+    <div class="progress-block">
+      <div class="progress-meta"><span id="cardCounter">Карточка 1 из 1</span><span id="progressPercent">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <section class="scene" id="scene" aria-live="polite">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Карточка. Нажмите, чтобы перевернуть">
+        <div class="card-face card-front">
+          <div class="front-orb orb-a"></div>
+          <div class="front-orb orb-b"></div>
+          <div class="face-top">
+            <span class="pill" id="frontPill">ТЕРМИН · ENGLISH</span>
+            <span class="card-index" id="frontIndex">01</span>
+          </div>
+          <div class="front-body">
+            <div class="front-kicker" id="frontKicker">English term</div>
+            <div class="front-term" id="frontTerm">—</div>
+          </div>
+          <div class="flip-hint"><span class="tap-icon" aria-hidden="true">↻</span>Нажмите, чтобы увидеть ответ</div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="face-top">
+            <span class="pill pill-dark" id="backPill">ОТВЕТ</span>
+            <span class="card-index" id="backIndex">01</span>
+          </div>
+          <div class="scroll-cue" id="scrollCue" aria-hidden="true">↓ Прокрутите, чтобы прочитать всё</div>
+          <div class="back-scroll" id="backScroll">
+            <div class="answer-block answer-primary">
+              <div class="block-label" id="primaryLabel">Перевод</div>
+              <div class="answer-term" id="primaryText">—</div>
+            </div>
+            <div class="divider"></div>
+            <div class="answer-block">
+              <div class="block-label"><span class="dot dot-ru"></span>Определение · русский</div>
+              <div class="def-text" id="defRu">—</div>
+            </div>
+            <div class="divider"></div>
+            <div class="answer-block">
+              <div class="block-label"><span class="dot dot-en"></span>Definition · English</div>
+              <div class="def-text def-en" id="defEn">—</div>
+            </div>
+          </div>
+          <div class="back-foot">↻ Нажмите, чтобы вернуться к термину</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="Действия с карточкой">
+      <div class="grade-row">
+        <button class="grade-btn again" id="againBtn" type="button" aria-pressed="false">
+          <span class="grade-icon" aria-hidden="true">↺</span>
+          <span><b>Ещё раз</b><small>вернуться позже</small></span>
+        </button>
+        <button class="grade-btn known" id="knownBtn" type="button" aria-pressed="false">
+          <span class="grade-icon" aria-hidden="true">✓</span>
+          <span><b>Знаю</b><small>больше не показывать</small></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn" id="prevBtn" type="button" aria-label="Предыдущая карточка">←</button>
+        <button class="flip-btn" id="flipBtn" type="button"><span aria-hidden="true">↻</span>Перевернуть</button>
+        <button class="nav-btn" id="nextBtn" type="button" aria-label="Следующая карточка">→</button>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <button class="text-btn" id="resetProgressBtn" type="button">Сбросить прогресс</button>
+      <span class="footer-dot" aria-hidden="true">•</span>
+      <button class="text-btn" id="resetDeckBtn" type="button">Вернуть исходный документ</button>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="importModal" hidden>
+  <div class="modal-card">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="modal-title">Читаю документ…</div>
+    <p class="modal-text">Ищу таблицу со словами, переводом и определениями. Это займёт пару секунд.</p>
+  </div>
+</div>
+
+<script>
+const BUNDLED_CARDS = [{"ru":"Органические светоизлучающие диоды","en":"Organic light-emitting diodes (OLEDs)","defEn":"Optoelectronic devices in which a layer of organic semiconductors emits light when an electric current flows, owing to the recombination of injected charge carriers.","id":1,"defRu":"Оптоэлектронные устройства, в которых слой органических полупроводников испускает свет при протекании электрического тока за счёт рекомбинации инжектированных носителей заряда."},{"ru":"Подверженные деградации","en":"Prone to degradation effects","defEn":"Describes a material or device whose operating parameters gradually deteriorate under the action of external and internal factors.","id":2,"defRu":"Характеристика материала или устройства, рабочие параметры которых постепенно ухудшаются под действием внешних и внутренних факторов."},{"ru":"Углублённое изучение","en":"In-depth exploration","defEn":"A systematic study of an object using a set of complementary methods, aimed at revealing the mechanisms and regularities of the processes involved.","id":3,"defRu":"Систематическое изучение объекта с применением комплекса взаимодополняющих методов, направленное на выявление механизмов и закономерностей протекающих процессов."},{"ru":"Виды отказов","en":"Failure modes","defEn":"The set of physical and chemical processes that cause a device to lose its specified characteristics or to fail completely.","id":4,"defRu":"Совокупность физических и химических процессов, приводящих к утрате устройством заданных характеристик или к его полному выходу из строя."},{"ru":"Передовой аналитический метод","en":"State-of-the-art analytical technique","defEn":"An investigation method based on the latest advances in instrumentation that provides the highest attainable sensitivity, resolution and reliability of results.","id":5,"defRu":"Методика исследования, основанная на новейших достижениях приборостроения и обеспечивающая максимально достижимые чувствительность, разрешение и достоверность результатов."},{"ru":"Методы герметизации; методы инкапсуляции","en":"Encapsulation techniques","defEn":"Technological methods of forming protective barriers (films, laminates, glass lids) around a device in order to isolate it from oxygen and moisture.","id":6,"defRu":"Технологические приёмы создания защитных барьеров (плёнок, ламинатов, стеклянных крышек) вокруг устройства для его изоляции от кислорода и влаги."},{"ru":"Равномерное диспергирование; равномерное распределение","en":"Uniform dispersion","defEn":"The distribution of particles or molecules throughout the volume of a matrix without the formation of aggregates or local regions of elevated concentration.","id":7,"defRu":"Распределение частиц или молекул в объёме матрицы без образования агрегатов и локальных областей повышенной концентрации."},{"ru":"Растяжимые подложки","en":"Stretchable substrates","defEn":"Flexible polymer bases that retain their integrity and electrical functionality under substantial tensile strain.","id":8,"defRu":"Гибкие полимерные основы, сохраняющие целостность и электрическую функциональность при значительной деформации растяжения."},{"ru":"Воспроизведение; копирование","en":"Replication","defEn":"The repeated obtaining of an experimental result or structure by an independent route in order to confirm its reliability.","id":9,"defRu":"Повторное получение экспериментального результата или структуры независимым способом для подтверждения его достоверности."},{"ru":"Традиционное освещение","en":"Conventional lighting","defEn":"Light sources based on established technologies, such as incandescent, fluorescent and gas-discharge lamps.","id":10,"defRu":"Источники света, основанные на устоявшихся технологиях: лампы накаливания, люминесцентные и газоразрядные лампы."},{"ru":"Замедлять деградацию; снижать степень деградации","en":"Mitigate degradation","defEn":"To reduce the rate or the extent of irreversible deterioration of the properties of a material or device.","id":11,"defRu":"Снижать скорость или степень необратимого ухудшения свойств материала или устройства."},{"ru":"Материалы с термически активированной замедленной флуоресценцией","en":"Thermally activated delayed fluorescence (TADF) materials","defEn":"Emissive materials in which thermal energy drives reverse intersystem crossing of triplet excitons into the singlet state, enabling efficient light emission.","id":12,"defRu":"Эмиссионные материалы, в которых тепловая энергия обеспечивает обратный интеркомбинационный переход триплетных экситонов в синглетное состояние, что позволяет достигать высокой эффективности излучения."},{"ru":"Триплетные экситоны","en":"Triplet excitons","defEn":"Bound electron–hole states with a total spin of one whose lifetime is usually governed by phosphorescence.","id":13,"defRu":"Связанные электронно-дырочные состояния с суммарным спином, равным единице, время жизни которых обычно определяется фосфоресценцией."},{"ru":"Эмиттеры; светоизлучающие вещества","en":"Emitters","defEn":"Molecules or materials that emit photons when their excited states relax to the ground state.","id":14,"defRu":"Молекулы или материалы, испускающие фотоны при переходе возбуждённых состояний в основное."},{"ru":"Центры безызлучательной рекомбинации","en":"Non-radiative recombination sites","defEn":"Local defects or impurities at which electrons and holes recombine releasing heat rather than light.","id":15,"defRu":"Локальные дефекты или примеси, в которых электроны и дырки рекомбинируют с выделением тепла, а не света."},{"ru":"Механизмы внутренней деградации","en":"Intrinsic degradation mechanisms","defEn":"Deterioration processes caused by the inherent properties of the material and of the device structure rather than by external influences.","id":16,"defRu":"Процессы ухудшения характеристик, обусловленные собственными свойствами материала и структуры устройства, а не внешними воздействиями."},{"ru":"Излучающий слой","en":"Emissive layer","defEn":"The layer of an organic light-emitting diode in which charge carriers recombine and form the excitons responsible for light emission.","id":17,"defRu":"Слой органического светодиода, в котором происходит рекомбинация носителей заряда и образование экситонов, ответственных за излучение света."},{"ru":"Соседние слои","en":"Adjacent layers","defEn":"Layers of a multilayer structure that are in direct contact with a given layer and affect charge transport and the stability of the interface.","id":18,"defRu":"Слои многослойной структуры, непосредственно контактирующие с рассматриваемым слоем и влияющие на перенос заряда и стабильность границы раздела."},{"ru":"Легирующие добавки; допанты","en":"Dopants","defEn":"Substances introduced in small amounts into a host matrix in order to tune its electronic, optical or transport properties.","id":19,"defRu":"Вещества, вводимые в небольших количествах в матрицу для направленного изменения её электронных, оптических или транспортных свойств."},{"ru":"Герметизация; инкапсуляция","en":"Encapsulation","defEn":"The enclosure of a device in a protective shell that limits the ingress of oxygen, moisture and mechanical damage.","id":20,"defRu":"Заключение устройства в защитную оболочку, ограничивающую проникновение кислорода, влаги и механических повреждений."},{"ru":"Изменения морфологии","en":"Morphological changes","defEn":"Alterations in the physical structure, shape or spatial organisation of a material, including crystallinity and phase separation.","id":21,"defRu":"Изменения физической структуры, формы или пространственной организации материала, в том числе кристалличности и фазового разделения."},{"ru":"Накопление заряда","en":"Charge accumulation","defEn":"The build-up of excess space charge in local regions of a device, which distorts the electric field and reduces its efficiency.","id":22,"defRu":"Образование избыточного объёмного заряда в отдельных областях устройства, искажающего электрическое поле и снижающего эффективность."},{"ru":"Параметры аппроксимации","en":"Fitting parameters","defEn":"Adjustable model quantities chosen so that calculated and experimental data agree as closely as possible.","id":23,"defRu":"Варьируемые величины модели, подбираемые для наилучшего согласия расчётных и экспериментальных данных."},{"ru":"Плотность дефектов","en":"Defect density","defEn":"The number of structural defects per unit volume or unit area of a material.","id":24,"defRu":"Число структурных дефектов, приходящееся на единицу объёма или площади материала."},{"ru":"Электрические короткие замыкания","en":"Electrical short circuits","defEn":"Unintended low-resistance current paths that shunt the active region of a device.","id":25,"defRu":"Непреднамеренные токовые пути с низким сопротивлением, шунтирующие активную область устройства."},{"ru":"Накопление газа","en":"Gas accumulation","defEn":"The formation and build-up of gaseous products within a material, a device or an enclosed volume.","id":26,"defRu":"Образование и скопление газообразных продуктов внутри материала, устройства или замкнутого объёма."},{"ru":"Отслоение катода","en":"Cathode delamination","defEn":"The separation of the cathode layer from an adjacent layer or from the substrate owing to mechanical stress and poor adhesion.","id":27,"defRu":"Отделение катодного слоя от соседнего слоя или подложки вследствие механических напряжений и слабой адгезии."},{"ru":"Металлические нити","en":"Metal filaments","defEn":"Thin elongated metallic structures that grow through the layers of a device and create leakage currents.","id":28,"defRu":"Тонкие протяжённые металлические образования, прорастающие через слои устройства и создающие токи утечки."},{"ru":"Способность к самовосстановлению","en":"Self-healing behavior","defEn":"The ability of a material or device to recover some or all of its properties after damage.","id":29,"defRu":"Способность материала или устройства частично или полностью восстанавливать свои свойства после повреждения."},{"ru":"Испускать свет","en":"Emit light","defEn":"To release energy in the form of photons when an excited system relaxes to a state of lower energy.","id":30,"defRu":"Выделять энергию в виде фотонов при переходе возбуждённой системы в состояние с меньшей энергией."},{"ru":"Проникновение воды","en":"Water penetration","defEn":"The diffusion of water molecules into a material or device through pores, microcracks and interfaces.","id":31,"defRu":"Диффузия молекул воды внутрь материала или устройства через поры, микротрещины и границы раздела."},{"ru":"Стабильные органические устройства","en":"Stable organic devices","defEn":"Devices based on organic materials that retain their operating characteristics over a specified service lifetime.","id":32,"defRu":"Приборы на основе органических материалов, сохраняющие рабочие характеристики в течение заданного срока эксплуатации."},{"ru":"Герметизация; инкапсуляция","en":"Encapsulation","defEn":"The enclosure of a device in a protective shell that limits the ingress of oxygen, moisture and mechanical damage.","id":33,"defRu":"Заключение устройства в защитную оболочку, ограничивающую проникновение кислорода, влаги и механических повреждений."},{"ru":"Профилактическая мера","en":"Preventive measure","defEn":"An action taken in advance to avoid a problem or to reduce the probability of its occurrence.","id":34,"defRu":"Заранее предпринимаемое действие, направленное на предотвращение проблемы или снижение вероятности её возникновения."},{"ru":"Миграция металла","en":"Metal migration","defEn":"The movement of metal atoms or ions under the action of an electric field and temperature, which leads to degradation of contacts.","id":35,"defRu":"Перемещение атомов или ионов металла под действием электрического поля и температуры, приводящее к деградации контактов."},{"ru":"Адгезия","en":"Adhesion","defEn":"The attraction and bonding between the contacting surfaces of different materials at an interface.","id":36,"defRu":"Притяжение и сцепление между контактирующими поверхностями разных материалов на границе раздела."},{"ru":"Сопротивление на квадрат","en":"Sheet resistance","defEn":"The resistance of a thin conducting film to a current flowing in its plane, normalised per square of surface.","id":37,"defRu":"Сопротивление тонкой проводящей плёнки току, протекающему в её плоскости, отнесённое к единице площади (квадрату поверхности)."},{"ru":"Отслоение катода","en":"Cathode delamination","defEn":"The separation of the cathode layer from an adjacent layer or from the substrate owing to mechanical stress and poor adhesion.","id":38,"defRu":"Отделение катодного слоя от соседнего слоя или подложки вследствие механических напряжений и слабой адгезии."},{"ru":"Вакуумная камера","en":"Vacuum chamber","defEn":"A sealed volume in which the gas pressure is reduced to a level that provides a long mean free path of particles.","id":39,"defRu":"Герметичный объём, в котором давление газа понижено до уровня, обеспечивающего большой свободный пробег частиц."},{"ru":"Деградация устройства","en":"Device degradation","defEn":"The gradual deterioration of the properties or performance of a device during operation.","id":40,"defRu":"Постепенное ухудшение свойств или рабочих характеристик прибора в процессе эксплуатации."},{"ru":"Кулоновская деградация","en":"Coulombic decay","defEn":"A decline in device performance associated with the accumulation of space charge and with the Coulombic interaction of charge carriers.","id":41,"defRu":"Снижение характеристик устройства, связанное с накоплением объёмного заряда и кулоновским взаимодействием носителей заряда."},{"ru":"Процесс излучения света","en":"Light-emitting process","defEn":"The sequence of stages (injection, transport, recombination, radiative transition) that results in the emission of photons.","id":42,"defRu":"Последовательность стадий (инжекция, транспорт, рекомбинация, излучательный переход), приводящая к испусканию фотонов."},{"ru":"Подверженный; восприимчивый","en":"Susceptible","defEn":"Easily affected or damaged by particular influences or conditions.","id":43,"defRu":"Легко испытывающий воздействие или повреждение под влиянием определённых факторов и условий."},{"ru":"Водяной пар","en":"Water vapors","defEn":"Water in the gaseous state, which is a major cause of chemical degradation of moisture-sensitive devices.","id":44,"defRu":"Вода в газообразном состоянии, являющаяся одной из основных причин химической деградации влагочувствительных устройств."},{"ru":"Подвергаться коррозии; разрушать коррозией","en":"Corrode","defEn":"To undergo, or to cause, gradual material damage through chemical or electrochemical reactions.","id":45,"defRu":"Постепенно разрушаться или вызывать разрушение материала в результате химических или электрохимических реакций."},{"ru":"Коррозия сетки","en":"Grid corrosion","defEn":"The chemical or electrochemical deterioration of a metallic grid structure, such as a current-collecting electrode.","id":46,"defRu":"Химическое или электрохимическое разрушение металлической сетчатой структуры (токосъёмного электрода)."},{"ru":"Чувствительность к влаге","en":"Susceptibility to moisture","defEn":"The tendency of a material or device to deteriorate under the action of moisture.","id":47,"defRu":"Склонность материала или устройства к ухудшению свойств под действием влаги."},{"ru":"Резистивные потери","en":"Resistive losses","defEn":"Electrical energy losses caused by the ohmic resistance of device elements and dissipated as heat.","id":48,"defRu":"Потери электрической энергии, обусловленные омическим сопротивлением элементов устройства и рассеиваемые в виде тепла."},{"ru":"Столкновение электронов","en":"Collision of electrons","defEn":"An interaction of charge carriers involving exchange of energy and momentum, which limits their mobility.","id":49,"defRu":"Взаимодействие носителей заряда, при котором происходит обмен энергией и импульсом и ограничивается их подвижность."},{"ru":"Галогенидные перовскитные материалы","en":"Perovskite halide materials","defEn":"Compounds with the ABX3 perovskite structure in which X is a halide ion; they exhibit high carrier mobility and intense luminescence.","id":50,"defRu":"Соединения со структурой перовскита ABX3, в которых роль X играет галогенид-ион; обладают высокой подвижностью носителей заряда и интенсивной люминесценцией."},{"ru":"Ухудшение состояния; разрушение","en":"Deterioration","defEn":"The process of decline in the condition, quality or performance of a material or product.","id":51,"defRu":"Процесс снижения качества, состояния или рабочих характеристик материала либо изделия."},{"ru":"Внутримолекулярная циклизация","en":"Intramolecular cyclization","defEn":"A chemical reaction in which atoms of the same molecule close into a new ring.","id":52,"defRu":"Химическая реакция, в которой атомы одной и той же молекулы замыкаются в новое кольцо."},{"ru":"Дырочно-блокирующий слой","en":"Hole-blocking layer","defEn":"A layer that restricts hole transport and thereby helps to confine charge carriers within the emissive region.","id":53,"defRu":"Слой, ограничивающий перенос дырок и способствующий локализации носителей заряда в излучающей области."},{"ru":"Процессы, индуцированные экситонами","en":"Exciton-induced processes","defEn":"Physical and chemical transformations initiated by the energy of excitons or by the products of their dissociation.","id":54,"defRu":"Физические и химические превращения, инициируемые энергией экситонов или продуктами их распада."},{"ru":"Образование центров тушения люминесценции","en":"Formation of quenchers","defEn":"The generation of species or defects that lower the luminescence efficiency through non-radiative energy transfer.","id":55,"defRu":"Генерация частиц или дефектов, снижающих эффективность люминесценции за счёт безызлучательного переноса энергии."},{"ru":"Утечка электронов","en":"Electron leakage","defEn":"The unintended transport of electrons out of the intended region of a device.","id":56,"defRu":"Нежелательный перенос электронов за пределы заданной области устройства."},{"ru":"Нанесённый методом центрифугирования","en":"Spin-coated","defEn":"Describes a thin film obtained by spreading a solution over a substrate rotating at high speed.","id":57,"defRu":"Характеристика тонкой плёнки, полученной распределением раствора на подложке, вращающейся с высокой скоростью."},{"ru":"Плёнки органических полупроводников, нанесённые ракельным методом","en":"Blade-coated organic semiconductor films","defEn":"Layers of organic semiconductors formed by spreading a solution with a moving blade over a substrate.","id":58,"defRu":"Слои органических полупроводников, формируемые распределением раствора движущимся лезвием по подложке."},{"ru":"Избыточный электрический заряд","en":"Excessive charge","defEn":"An amount of electric charge greater than that required for normal operation of a device.","id":59,"defRu":"Количество электрического заряда, превышающее необходимое для нормальной работы устройства."},{"ru":"Центры безызлучательной рекомбинации","en":"Nonradiative recombination centers","defEn":"Defects or impurities at which carrier recombination releases heat instead of light.","id":60,"defRu":"Дефекты или примеси, в которых рекомбинация носителей завершается выделением тепла вместо излучения света."},{"ru":"Защищать; экранировать","en":"To shield","defEn":"To attenuate or block an unwanted external influence, such as an electric field, radiation or moisture, by means of a barrier layer.","id":61,"defRu":"Ослаблять или блокировать нежелательное внешнее воздействие (электрическое поле, излучение, влагу) с помощью барьерного слоя."},{"ru":"Пассивация","en":"Passivation","defEn":"A surface treatment that lowers surface reactivity and deactivates surface defects and trapping states.","id":62,"defRu":"Обработка поверхности, снижающая её реакционную способность и деактивирующая поверхностные дефекты и ловушки."},{"ru":"Постоянные дипольные моменты","en":"Permanent dipole moments","defEn":"Quantities that characterise the intrinsic separation of positive and negative charge within a molecule.","id":63,"defRu":"Величины, характеризующие собственное разделение положительного и отрицательного зарядов в молекуле."},{"ru":"Эффективность вывода света","en":"Outcoupling efficiency","defEn":"The fraction of the photons generated inside a device that escape from it into the surrounding medium.","id":64,"defRu":"Доля фотонов, образовавшихся внутри устройства и вышедших из него в окружающую среду."},{"ru":"Переориентация молекулярных диполей","en":"Molecular dipole reorientation","defEn":"A change in the direction of molecular dipole moments relative to the substrate or to an external field.","id":65,"defRu":"Изменение направления дипольных моментов молекул относительно подложки или внешнего поля."},{"ru":"Снижение восприимчивости; снижение уязвимости","en":"Reducing susceptibility","defEn":"Making a material or device less prone to damage under the action of adverse factors.","id":66,"defRu":"Уменьшение склонности материала или устройства к повреждению под действием неблагоприятных факторов."},{"ru":"Избирательное дейтерирование","en":"Targeted deuteration","defEn":"The replacement of hydrogen atoms by deuterium at selected positions of a molecule in order to enhance the stability of chemical bonds.","id":67,"defRu":"Замещение атомов водорода на дейтерий в выбранных положениях молекулы для повышения стабильности химических связей."},{"ru":"Защитные слои; экранирующие слои","en":"Shielding layers","defEn":"Layers designed to block or attenuate unwanted external influences.","id":68,"defRu":"Слои, предназначенные для блокирования или ослабления нежелательных внешних воздействий."},{"ru":"Утечки электрического тока в…","en":"Electrical leakages in","defEn":"Unintended electric currents flowing through regions or pathways that are not designed to carry the operating current.","id":69,"defRu":"Нежелательные электрические токи, протекающие через области или пути, не предназначенные для рабочего тока."},{"ru":"Коэффициент теплового расширения","en":"Thermal expansion coefficient","defEn":"A quantity describing the relative change in the dimensions of a material per unit change of temperature.","id":70,"defRu":"Величина, характеризующая относительное изменение размеров материала при изменении температуры на один градус."},{"ru":"Расслоение; отслоение","en":"Delamination","defEn":"The separation of layers in a multilayer material or device along an interface.","id":71,"defRu":"Разделение слоёв многослойного материала или устройства по границе раздела."},{"ru":"Пластичность при растяжении","en":"Ductility","defEn":"The ability of a material to undergo plastic deformation under tension without fracture.","id":72,"defRu":"Способность материала к пластической деформации при растяжении без разрушения."},{"ru":"Неблагоприятные последствия; вредные воздействия","en":"Detrimental effects","defEn":"Effects that cause damage or reduce the quality, stability or performance of a material or device.","id":73,"defRu":"Воздействия, вызывающие повреждение или снижение качества, стабильности и рабочих характеристик материала либо устройства."},{"ru":"Неоднородность яркости","en":"Brightness inhomogeneity","defEn":"A non-uniform distribution of brightness across the emitting surface of a light source.","id":74,"defRu":"Неравномерное распределение яркости по излучающей поверхности источника света."},{"ru":"Галогенсодержащие соединения","en":"Halogenated compounds","defEn":"Compounds containing one or more halogen atoms in their chemical structure.","id":75,"defRu":"Соединения, в химической структуре которых присутствует один или несколько атомов галогена."},{"ru":"Воспроизводимость","en":"Reproducibility","defEn":"The degree of agreement between results obtained when a study is repeated under the same conditions, including by another operator or on other equipment.","id":76,"defRu":"Степень совпадения результатов, получаемых при повторении исследования в тех же условиях, в том числе другим оператором или на другом оборудовании."},{"ru":"Методы пескоструйной обработки","en":"Sandblasting techniques","defEn":"Surface-treatment methods that use a high-speed stream of abrasive particles for cleaning or roughening a surface.","id":77,"defRu":"Способы обработки поверхности высокоскоростным потоком абразивных частиц для её очистки или создания шероховатости."},{"ru":"Температура стеклования","en":"Glass transition temperature","defEn":"The temperature at which an amorphous polymer changes from the glassy to the rubbery (highly elastic) state.","id":78,"defRu":"Температура, при которой аморфный полимер переходит из стеклообразного в высокоэластическое состояние."},{"ru":"Плотность сквозных микродефектов","en":"Pinhole density","defEn":"The number of small through-holes in a film or coating per unit area.","id":79,"defRu":"Число малых сквозных отверстий в плёнке или покрытии, приходящееся на единицу площади."},{"ru":"Скорость осаждения; скорость нанесения","en":"Deposition rate","defEn":"The amount or thickness of material deposited on a surface per unit time.","id":80,"defRu":"Количество или толщина материала, наносимого на поверхность за единицу времени."},{"ru":"На месте; непосредственно в исследуемой системе","en":"In situ","defEn":"Performed or observed in the original location, directly within the system under study, without removing the sample.","id":81,"defRu":"Выполняемый или наблюдаемый непосредственно в исходном месте, в самой исследуемой системе, без извлечения образца."},{"ru":"Продувка","en":"Purging","defEn":"The removal of unwanted gases or vapours from a system by passing an inert gas through it.","id":82,"defRu":"Удаление нежелательных газов или паров из системы путём пропускания через неё инертного газа."},{"ru":"Хелатные молекулы; молекулы хелатных комплексов","en":"Chelate molecules","defEn":"Molecules in which a ligand binds to the same metal ion through two or more donor atoms, thereby forming a ring.","id":83,"defRu":"Молекулы, в которых лиганд связывается с одним и тем же ионом металла через два или более донорных атома, образуя кольцо."},{"ru":"Передовые аналитические подходы","en":"Cutting-edge analytical approaches","defEn":"Methods based on the latest developments that investigate objects at the modern level of sensitivity and resolution.","id":84,"defRu":"Методики, основанные на новейших разработках и обеспечивающие исследование объектов на современном уровне чувствительности и разрешения."},{"ru":"Импедансная спектроскопия","en":"Impedance spectroscopy","defEn":"A technique based on measuring the complex electrical impedance of a system over a wide frequency range.","id":85,"defRu":"Метод исследования, основанный на измерении комплексного электрического импеданса системы в широком диапазоне частот."},{"ru":"Атомно-силовая микроскопия","en":"Atomic force microscopy","defEn":"A technique that maps a surface by recording the interaction forces between a probe and the sample.","id":86,"defRu":"Метод исследования поверхности путём регистрации сил взаимодействия между зондом и образцом."},{"ru":"Сканирующая туннельная микроскопия","en":"Scanning tunneling microscopy","defEn":"A technique that images a conducting or semiconducting surface by means of the tunnelling current between a probe and the sample.","id":87,"defRu":"Метод визуализации проводящей или полупроводящей поверхности по туннельному току между зондом и образцом."},{"ru":"Сканирующая фотоэлектронная микроскопия","en":"Scanning photoelectron microscopy","defEn":"A technique that maps surface composition and chemical state from the energies of photoelectrons excited by a focused X-ray beam.","id":88,"defRu":"Метод картирования состава и химического состояния поверхности по энергиям фотоэлектронов, возбуждаемых сфокусированным рентгеновским пучком."},{"ru":"Коэффициент пропускания","en":"Transmittance","defEn":"The ratio of the radiant power transmitted through a sample to the incident radiant power.","id":89,"defRu":"Отношение мощности излучения, прошедшего через образец, к мощности падающего излучения."},{"ru":"Метод, чувствительный к поверхности","en":"Surface-sensitive method","defEn":"An analytical method that obtains information mainly from the near-surface layer of a sample.","id":90,"defRu":"Аналитический метод, получающий информацию преимущественно из приповерхностного слоя образца."},{"ru":"Времяпролётная вторично-ионная масс-спектрометрия","en":"Time-of-flight secondary ion mass spectrometry","defEn":"A surface-analysis technique in which secondary ions are identified by their flight time.","id":91,"defRu":"Метод анализа поверхности, в котором вторичные ионы идентифицируются по времени их пролёта."},{"ru":"Инфракрасная спектроскопия с преобразованием Фурье","en":"Fourier transform infrared spectroscopy","defEn":"A technique that produces an infrared spectrum by Fourier-transforming an interferogram measured with an interferometer.","id":92,"defRu":"Метод получения инфракрасного спектра путём Фурье-преобразования интерферограммы, измеренной с помощью интерферометра."},{"ru":"Высокоэффективная жидкостная хроматография","en":"High-performance liquid chromatography","defEn":"A separation technique in which a liquid mobile phase is driven under high pressure through a column containing a stationary phase.","id":93,"defRu":"Метод разделения, в котором жидкая подвижная фаза под высоким давлением продавливается через колонку с неподвижной фазой."},{"ru":"Гель-проникающая хроматография","en":"Gel permeation chromatography","defEn":"A size-exclusion technique that separates dissolved molecules according to their hydrodynamic size using a porous stationary phase.","id":94,"defRu":"Эксклюзионный метод разделения растворённых молекул по их гидродинамическому размеру с использованием пористой неподвижной фазы."},{"ru":"Препятствия; затруднения","en":"Obstacles","defEn":"Factors or conditions that hinder progress or make a goal harder to achieve.","id":95,"defRu":"Факторы или условия, затрудняющие продвижение к цели или замедляющие достижение результата."}];
+const STORAGE_KEY = 'review_cards_web_v1';
+
+let cards = [];
+let mode = 'en-ru';
+let deck = [];
+let index = 0;
+let flipped = false;
+let known = new Set();
+let again = new Set();
+let toastTimer = null;
+let suppressClick = false;
+let dragStart = null;
+let lastTapStart = null;
+let lastBackScrollAt = 0;
+
+const $ = (id) => document.getElementById(id);
+
+function parseJsonSafe(text) {
+  try { return JSON.parse(text); } catch (e) { return null; }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      mode: mode,
+      known: Array.from(known),
+      again: Array.from(again),
+      deck: deck,
+      index: index
+    }));
+  } catch (e) { /* localStorage может быть недоступен — не критично */ }
+}
+
+function hasCard(id) {
+  return cards.some((c) => c.id === id);
+}
+
+function loadInitialCards() {
+  let custom = null;
+  try {
+    if (window.Android && Android.loadCards) {
+      const raw = Android.loadCards();
+      if (raw) custom = parseJsonSafe(raw);
+    }
+  } catch (e) { custom = null; }
+
+  if (Array.isArray(custom) && custom.length) {
+    cards = custom;
+    $('deckSubtitle').textContent = 'Импортированный документ · ' + cards.length + ' слов';
+  } else {
+    cards = BUNDLED_CARDS.slice();
+    $('deckSubtitle').textContent = 'Слова из ревью · Михеев';
+  }
+
+  const saved = parseJsonSafe(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+  known = new Set((saved.known || []).filter(hasCard));
+  again = new Set((saved.again || []).filter(hasCard));
+  mode = saved.mode === 'ru-en' ? 'ru-en' : 'en-ru';
+
+  deck = cards.map((c) => c.id);
+  if (Array.isArray(saved.deck) && saved.deck.length === cards.length &&
+      saved.deck.every(hasCard) && new Set(saved.deck).size === cards.length) {
+    deck = saved.deck.slice();
+  }
+  index = (typeof saved.index === 'number' && saved.index >= 0 && saved.index < deck.length)
+    ? Math.floor(saved.index) : 0;
+  flipped = false;
+  renderAll();
+  const hash = location.hash || '';
+  if (hash.indexOf('ru') >= 0) {
+    mode = 'ru-en';
+    renderAll();
+  }
+  if (hash.indexOf('answer') >= 0) {
+    if (hash.indexOf('test') >= 0) document.body.classList.add('no-anim');
+    flipCard(true);
+    if (hash.indexOf('test') >= 0 && hash.indexOf('scroll') >= 0) {
+      setTimeout(function () {
+        const bs = $('backScroll');
+        bs.scrollTop = bs.scrollHeight;
+        bs.dispatchEvent(new Event('scroll'));
+      }, 500);
+    }
+  }
+}
+
+function currentCard() {
+  const id = deck[index];
+  return cards.find((c) => c.id === id) || cards[0];
+}
+
+function pad2(n) {
+  return n < 10 ? '0' + n : String(n);
+}
+
+function setTermClass(el, text, longAt, xlongAt) {
+  const len = (text || '').length;
+  el.className = el.className.replace(/\s*term-(long|xlong)/g, '');
+  if (len > xlongAt) el.classList.add('term-xlong');
+  else if (len > longAt) el.classList.add('term-long');
+}
+
+function renderMode() {
+  const en = mode === 'en-ru';
+  $('modeEn').classList.toggle('active', en);
+  $('modeRu').classList.toggle('active', !en);
+  $('modeEn').setAttribute('aria-selected', en ? 'true' : 'false');
+  $('modeRu').setAttribute('aria-selected', !en ? 'true' : 'false');
+  $('modeHint').textContent = en
+    ? 'На лицевой стороне — термин на английском. На обороте — перевод и оба определения.'
+    : 'На лицевой стороне — термин на русском. На обороте — английский эквивалент и оба определения.';
+}
+
+function renderStats() {
+  $('totalCount').textContent = cards.length;
+  $('knownCount').textContent = cards.filter((c) => known.has(c.id)).length;
+  $('againCount').textContent = cards.filter((c) => again.has(c.id)).length;
+}
+
+function updateProgress() {
+  const total = Math.max(deck.length, 1);
+  const pos = Math.min(index + 1, total);
+  $('cardCounter').textContent = 'Карточка ' + pos + ' из ' + total;
+  const pct = Math.round((pos / total) * 100);
+  $('progressPercent').textContent = pct + '%';
+  $('progressFill').style.width = pct + '%';
+}
+
+function renderCard() {
+  if (!cards.length) return;
+  const c = currentCard();
+  const en = mode === 'en-ru';
+  const front = en ? c.en : c.ru;
+  const primary = en ? c.ru : c.en;
+  const num = pad2(index + 1);
+
+  $('frontPill').textContent = en ? 'ТЕРМИН · ENGLISH' : 'ТЕРМИН · РУССКИЙ';
+  $('frontKicker').textContent = en ? 'English term' : 'Russian term';
+  $('frontTerm').textContent = front || '—';
+  $('frontTerm').className = 'front-term';
+  setTermClass($('frontTerm'), front, 34, 74);
+  $('frontIndex').textContent = num;
+  $('backIndex').textContent = num;
+
+  $('primaryLabel').textContent = en ? 'Перевод' : 'English term';
+  $('primaryText').textContent = primary || '—';
+  $('primaryText').className = 'answer-term';
+  setTermClass($('primaryText'), primary, 44, 95);
+  $('defRu').textContent = c.defRu || '—';
+  $('defEn').textContent = c.defEn || '—';
+
+  $('card').classList.toggle('flipped', flipped);
+  $('card').setAttribute('aria-label', flipped
+    ? 'Ответ. Нажмите, чтобы вернуться к термину'
+    : 'Карточка. Нажмите, чтобы перевернуть');
+
+  const isKnown = known.has(c.id);
+  const isAgain = again.has(c.id);
+  $('knownBtn').classList.toggle('active', isKnown);
+  $('knownBtn').setAttribute('aria-pressed', isKnown ? 'true' : 'false');
+  $('againBtn').classList.toggle('active', isAgain);
+  $('againBtn').setAttribute('aria-pressed', isAgain ? 'true' : 'false');
+
+  updateProgress();
+  if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
+  else setTimeout(updateScrollCue, 0);
+}
+
+function renderAll() {
+  renderMode();
+  renderStats();
+  renderCard();
+  saveState();
+}
+
+function flipCard(force) {
+  if (!cards.length) return;
+  flipped = typeof force === 'boolean' ? force : !flipped;
+  $('card').classList.toggle('flipped', flipped);
+  $('card').setAttribute('aria-label', flipped
+    ? 'Ответ. Нажмите, чтобы вернуться к термину'
+    : 'Карточка. Нажмите, чтобы перевернуть');
+  if (flipped) {
+    $('backScroll').scrollTop = 0;
+    lastBackScrollAt = 0;
+  }
+  if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
+  else setTimeout(updateScrollCue, 0);
+}
+
+function updateScrollCue() {
+  const bs = $('backScroll');
+  const back = bs.parentElement;
+  const canScroll = bs.scrollHeight > bs.clientHeight + 4;
+  const atEnd = bs.scrollTop + bs.clientHeight >= bs.scrollHeight - 6;
+  back.classList.toggle('can-scroll', canScroll);
+  back.classList.toggle('at-end', atEnd);
+}
+
+function goTo(step) {
+  if (!deck.length) return;
+  index = (index + step + deck.length) % deck.length;
+  flipped = false;
+  renderAll();
+}
+
+function markCard(knowIt) {
+  if (!cards.length) return;
+  const c = currentCard();
+  if (knowIt) {
+    known.add(c.id);
+    again.delete(c.id);
+  } else {
+    again.add(c.id);
+    known.delete(c.id);
+  }
+  flipped = false;
+  if (deck.length > 1) index = (index + 1) % deck.length;
+  renderAll();
+  showToast(knowIt ? 'Отмечено: знаю' : 'Отмечено: вернуться позже');
+}
+
+function setMode(nextMode) {
+  if (nextMode !== 'en-ru' && nextMode !== 'ru-en') return;
+  if (mode === nextMode) return;
+  mode = nextMode;
+  flipped = false;
+  renderAll();
+}
+
+function shuffleDeck() {
+  const a = deck.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  deck = a;
+  index = 0;
+  flipped = false;
+  renderAll();
+  showToast('Карточки перемешаны');
+}
+
+function resetProgress() {
+  known.clear();
+  again.clear();
+  index = 0;
+  flipped = false;
+  renderAll();
+  showToast('Прогресс сброшен');
+}
+
+function restoreBundledDeck() {
+  try { if (window.Android && Android.resetCards) Android.resetCards(); } catch (e) { }
+  cards = BUNDLED_CARDS.slice();
+  deck = cards.map((c) => c.id);
+  known.clear();
+  again.clear();
+  index = 0;
+  flipped = false;
+  $('deckSubtitle').textContent = 'Слова из ревью · Михеев';
+  renderAll();
+  showToast('Возвращён исходный документ: ' + cards.length + ' слов');
+}
+
+function showToast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function startImport() {
+  if (window.Android && Android.importDocx) {
+    $('importModal').hidden = false;
+    Android.importDocx();
+  } else {
+    showToast('Импорт .docx доступен в установленном приложении');
+  }
+}
+
+window.onCardsImported = function (payload) {
+  $('importModal').hidden = true;
+  try {
+    const arr = typeof payload === 'string' ? JSON.parse(payload) : payload;
+    if (!Array.isArray(arr) || !arr.length) throw new Error('В документе не найдено карточек');
+    cards = arr.map((c, i) => ({
+      id: i + 1,
+      en: String(c.en || ''),
+      ru: String(c.ru || ''),
+      defEn: String(c.defEn || ''),
+      defRu: String(c.defRu || '')
+    })).filter((c) => c.en && c.ru);
+    if (!cards.length) throw new Error('В таблице нет строк со словом и переводом');
+    deck = cards.map((c) => c.id);
+    known.clear();
+    again.clear();
+    index = 0;
+    flipped = false;
+    $('deckSubtitle').textContent = 'Импортированный документ · ' + cards.length + ' слов';
+    renderAll();
+    showToast('Загружено карточек: ' + cards.length);
+  } catch (e) {
+    showToast('Ошибка импорта: ' + (e.message || 'неверный формат'));
+  }
+};
+
+window.onImportError = function (message) {
+  $('importModal').hidden = true;
+  showToast(message || 'Не удалось прочитать документ');
+};
+
+window.onImportCancelled = function () {
+  $('importModal').hidden = true;
+};
+
+function bindEvents() {
+  $('card').addEventListener('click', function (e) {
+    if (suppressClick) return;
+    if (lastTapStart && Math.hypot(e.clientX - lastTapStart.x, e.clientY - lastTapStart.y) > 12) return;
+    if (e.target && e.target.closest && e.target.closest('#backScroll') && Date.now() - lastBackScrollAt < 350) return;
+    const sel = window.getSelection && String(window.getSelection());
+    if (sel) return;
+    flipCard();
+  });
+
+  $('card').addEventListener('pointerdown', function (e) {
+    dragStart = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    lastTapStart = { x: e.clientX, y: e.clientY };
+  });
+
+  window.addEventListener('pointerup', function (e) {
+    if (!dragStart) return;
+    const dx = e.clientX - dragStart.x;
+    const dy = e.clientY - dragStart.y;
+    dragStart = null;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      suppressClick = true;
+      goTo(dx < 0 ? 1 : -1);
+      setTimeout(() => { suppressClick = false; }, 360);
+    }
+  });
+
+  window.addEventListener('pointercancel', function () {
+    dragStart = null;
+  });
+
+  $('backScroll').addEventListener('scroll', function () {
+    lastBackScrollAt = Date.now();
+    updateScrollCue();
+  }, { passive: true });
+
+  window.addEventListener('resize', function () {
+    if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
+    else setTimeout(updateScrollCue, 0);
+  });
+
+  $('flipBtn').addEventListener('click', function () { flipCard(); });
+  $('prevBtn').addEventListener('click', function () { goTo(-1); });
+  $('nextBtn').addEventListener('click', function () { goTo(1); });
+  $('knownBtn').addEventListener('click', function () { markCard(true); });
+  $('againBtn').addEventListener('click', function () { markCard(false); });
+  $('shuffleBtn').addEventListener('click', shuffleDeck);
+  $('importBtn').addEventListener('click', startImport);
+  $('resetProgressBtn').addEventListener('click', resetProgress);
+  $('resetDeckBtn').addEventListener('click', restoreBundledDeck);
+
+  $('modeEn').addEventListener('click', function () { setMode('en-ru'); });
+  $('modeRu').addEventListener('click', function () { setMode('ru-en'); });
+
+  window.addEventListener('keydown', function (e) {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      flipCard();
+    } else if (e.code === 'ArrowRight') {
+      goTo(1);
+    } else if (e.code === 'ArrowLeft') {
+      goTo(-1);
+    } else if (e.key === '1') {
+      markCard(false);
+    } else if (e.key === '2') {
+      markCard(true);
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () {
+    bindEvents();
+    loadInitialCards();
+  });
+} else {
+  bindEvents();
+  loadInitialCards();
+}
+</script>
+</body>
+</html>

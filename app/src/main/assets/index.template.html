@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#F6F4FF">
+<title>Review Cards</title>
+<style>
+  :root {
+    --bg: #f6f4ff;
+    --ink: #211a3e;
+    --muted: #77708f;
+    --line: #e4dff5;
+    --accent: #6c4dff;
+    --accent-deep: #2a1d73;
+    --teal: #0e9288;
+    --coral: #d95a4e;
+    --white: #ffffff;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background:
+      radial-gradient(700px 420px at 100% -10%, rgba(108, 77, 255, .13), transparent 62%),
+      radial-gradient(520px 360px at -10% 32%, rgba(0, 179, 164, .10), transparent 65%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button { font: inherit; }
+  button:focus-visible, .card:focus-visible { outline: 3px solid rgba(108, 77, 255, .42); outline-offset: 3px; }
+  .app {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 16px 26px;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 2px 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 14px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    color: #fff; font-weight: 900; font-size: 15px; letter-spacing: .04em;
+    background: linear-gradient(145deg, #8168ff, #5338db);
+    box-shadow: 0 8px 20px rgba(83, 56, 219, .28);
+  }
+  .brand h1 { margin: 0; font-size: 18px; line-height: 1.15; letter-spacing: -.02em; }
+  .brand p { margin: 3px 0 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+  .import-btn {
+    flex: 0 0 auto; border: 1px solid var(--line); border-radius: 14px;
+    background: rgba(255, 255, 255, .86); color: var(--accent);
+    font-weight: 800; font-size: 12.5px; padding: 10px 12px; cursor: pointer;
+    box-shadow: 0 5px 16px rgba(67, 48, 150, .08);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .import-btn span { font-size: 15px; margin-right: 2px; }
+  .import-btn:active { transform: scale(.97); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat {
+    background: rgba(255, 255, 255, .74);
+    border: 1px solid rgba(228, 223, 245, .95);
+    border-radius: 16px; padding: 9px 8px 8px; text-align: center;
+  }
+  .stat-value { display: block; font-size: 21px; font-weight: 850; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat-label { display: block; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+  .stat.known .stat-value { color: var(--teal); }
+  .stat.again .stat-value { color: var(--coral); }
+  .mode-row { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+  .segmented {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 4px; border-radius: 16px; background: #eae6f8; border: 1px solid #e1dcf4;
+  }
+  .seg-btn {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    border: 0; border-radius: 12px; background: transparent; color: #6e6788;
+    padding: 9px 8px; font-size: 12.5px; cursor: pointer; transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .seg-btn b { font-size: 13.5px; font-weight: 850; letter-spacing: .02em; }
+  .seg-btn span { font-size: 11.5px; opacity: .8; }
+  .seg-btn.active { background: #fff; color: var(--accent-deep); box-shadow: 0 3px 10px rgba(49, 32, 130, .12); }
+  .icon-btn {
+    width: 46px; height: 44px; flex: 0 0 auto; border-radius: 14px; cursor: pointer;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, .86);
+    color: var(--accent-deep); font-size: 20px; font-weight: 700;
+    box-shadow: 0 5px 16px rgba(67, 48, 150, .07);
+  }
+  .icon-btn:active { transform: scale(.96); }
+  .mode-hint { margin: 8px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); min-height: 17px; }
+  .progress-block { margin-top: 11px; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+  .progress-meta span:first-child { color: #4f4869; font-weight: 700; }
+  .progress-track { height: 7px; border-radius: 999px; background: #e7e2f7; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6c4dff, #00b3a4); transition: width .35s ease; }
+  .scene {
+    height: clamp(390px, 54vh, 540px);
+    margin-top: 11px;
+    perspective: 1400px;
+    -webkit-perspective: 1400px;
+  }
+  .card {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+    transition: transform .62s cubic-bezier(.2, .75, .25, 1);
+    cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  body.no-anim .card { transition: none !important; }
+  .card-face {
+    position: absolute; inset: 0; border-radius: 28px; overflow: hidden;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    display: flex; flex-direction: column; padding: 20px;
+    box-shadow: 0 18px 44px rgba(62, 43, 150, .19), 0 3px 9px rgba(44, 29, 110, .10);
+  }
+  .card-front {
+    color: #fff;
+    background:
+      radial-gradient(240px 220px at 100% 0%, rgba(255, 255, 255, .17), transparent 70%),
+      linear-gradient(145deg, #7255ff 0%, #5a3de6 46%, #34219e 100%);
+  }
+  .front-orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(.2px); }
+  .orb-a { width: 190px; height: 190px; right: -72px; bottom: -82px; background: radial-gradient(circle at 35% 30%, rgba(0, 220, 196, .42), rgba(0, 180, 164, .05) 67%, transparent 72%); }
+  .orb-b { width: 135px; height: 135px; left: -54px; top: 95px; background: radial-gradient(circle at 60% 40%, rgba(255, 167, 128, .24), transparent 68%); }
+  .face-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; z-index: 2; flex: 0 0 auto; }
+  .pill {
+    display: inline-flex; align-items: center; min-height: 27px; padding: 5px 10px;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25);
+    background: rgba(255, 255, 255, .14); color: inherit;
+    font-size: 9.5px; font-weight: 850; letter-spacing: .105em; text-transform: uppercase;
+  }
+  .pill-dark { background: #f0ecff; border-color: transparent; color: var(--accent); }
+  .card-index { font-size: 11px; font-weight: 800; opacity: .62; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .front-body { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 8px 3px; }
+  .front-kicker { font-size: 10.5px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; opacity: .68; margin-bottom: 11px; }
+  .front-term { width: 100%; max-height: 100%; overflow-y: auto; font-size: clamp(30px, 6.8vw, 43px); line-height: 1.12; font-weight: 850; letter-spacing: -.028em; overflow-wrap: anywhere; text-wrap: balance; }
+  .front-term.term-long { font-size: clamp(24px, 5.2vw, 34px); line-height: 1.15; letter-spacing: -.018em; }
+  .front-term.term-xlong { font-size: clamp(20px, 4.4vw, 28px); line-height: 1.2; letter-spacing: -.012em; }
+  .flip-hint {
+    position: relative; z-index: 2; flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+    padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, .16);
+    font-size: 11.5px; font-weight: 600; opacity: .88;
+  }
+  .tap-icon { width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .15); font-size: 14px; }
+  .card-back { background: #fff; color: var(--ink); transform: rotateY(180deg); padding: 20px 20px 13px; }
+  .scroll-cue {
+    display: none; align-self: center; align-items: center; gap: 5px;
+    margin-top: 8px; padding: 4px 10px; border-radius: 999px;
+    background: #f0ecff; color: var(--accent); border: 1px solid #e2dbff;
+    font-size: 10px; font-weight: 750; line-height: 1.2; white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .card-back.can-scroll:not(.at-end) .scroll-cue { display: inline-flex; }
+  .back-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; margin-top: 10px; padding-right: 4px; padding-bottom: 8px;
+    overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+    user-select: text; -webkit-user-select: text;
+  }
+  .back-scroll::-webkit-scrollbar { width: 5px; }
+  .back-scroll::-webkit-scrollbar-thumb { background: #d9d2ef; border-radius: 999px; }
+  .answer-block { padding: 0 2px; }
+  .answer-primary { background: #f5f2ff; border: 1px solid #e8e1ff; border-radius: 18px; padding: 13px 15px 14px; }
+  .block-label { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 9.5px; font-weight: 850; letter-spacing: .105em; text-transform: uppercase; color: #837ca0; }
+  .answer-term { font-size: clamp(21px, 4.8vw, 29px); line-height: 1.22; font-weight: 850; letter-spacing: -.018em; color: var(--accent-deep); overflow-wrap: anywhere; }
+  .answer-term.term-long { font-size: clamp(18px, 4.0vw, 24px); }
+  .divider { height: 1px; background: #ece8f7; margin: 13px 2px; }
+  .def-text { padding: 0 2px; font-size: 14px; line-height: 1.55; color: #37314f; overflow-wrap: anywhere; }
+  .def-en { color: #554f6f; font-family: Georgia, "Times New Roman", serif; font-size: 14.2px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+  .dot-ru { background: #ff8a65; }
+  .dot-en { background: var(--accent); }
+  .back-foot { flex: 0 0 auto; padding-top: 9px; text-align: center; font-size: 10px; color: #9a94b3; }
+  .actions { margin-top: 14px; }
+  .grade-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grade-btn {
+    display: flex; align-items: center; gap: 9px; min-width: 0;
+    border-radius: 16px; padding: 10px 11px; cursor: pointer; text-align: left;
+    background: #fff; border: 1px solid var(--line);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .grade-btn:active { transform: scale(.98); }
+  .grade-btn.again { background: #fff6f4; border-color: #ffd9d3; color: #b4483f; }
+  .grade-btn.known { background: #f0fbf9; border-color: #c9f0e9; color: #08766d; }
+  .grade-btn.active { box-shadow: 0 0 0 2px currentColor inset; }
+  .grade-icon { width: 34px; height: 34px; flex: 0 0 auto; border-radius: 12px; display: grid; place-items: center; font-size: 18px; font-weight: 900; }
+  .grade-btn.again .grade-icon { background: #ffe5e0; }
+  .grade-btn.known .grade-icon { background: #d3f7f0; }
+  .grade-btn b { display: block; font-size: 13.5px; line-height: 1.15; white-space: nowrap; }
+  .grade-btn small { display: block; margin-top: 2px; font-size: 9.5px; line-height: 1.2; color: #8b849f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 108px; }
+  .nav-row { display: grid; grid-template-columns: 50px 1fr 50px; gap: 9px; margin-top: 9px; }
+  .nav-btn {
+    height: 48px; border-radius: 15px; border: 1px solid var(--line); background: #fff;
+    color: var(--accent-deep); font-size: 20px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 5px 14px rgba(67, 48, 150, .06);
+  }
+  .nav-btn:active { transform: scale(.96); }
+  .flip-btn {
+    height: 48px; border: 0; border-radius: 15px; cursor: pointer;
+    background: linear-gradient(135deg, #2f217e, #5538d7); color: #fff;
+    font-size: 13.5px; font-weight: 800; letter-spacing: -.005em;
+    box-shadow: 0 9px 22px rgba(55, 36, 150, .24);
+  }
+  .flip-btn span { display: inline-block; margin-right: 5px; font-size: 15px; }
+  .flip-btn:active { transform: scale(.985); }
+  .footer-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px; margin-top: 10px; color: #948eaa; }
+  .footer-dot { font-size: 10px; opacity: .55; }
+  .text-btn { border: 0; background: transparent; color: #827b9d; font-size: 11px; padding: 7px 8px; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; z-index: 120;
+    max-width: calc(100vw - 36px); padding: 10px 16px; border-radius: 999px;
+    background: #211848; color: #fff; font-size: 12.5px; font-weight: 600; text-align: center;
+    box-shadow: 0 12px 30px rgba(20, 12, 60, .3);
+    opacity: 0; transform: translate(-50%, 16px); pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .modal { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; padding: 24px; background: rgba(24, 16, 62, .46); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+  .modal[hidden] { display: none; }
+  .modal-card { width: 100%; max-width: 300px; padding: 26px 22px 22px; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 24px 60px rgba(14, 8, 48, .3); }
+  .spinner { width: 34px; height: 34px; margin: 0 auto 14px; border-radius: 50%; border: 3px solid #e7e1fb; border-top-color: var(--accent); animation: spin .8s linear infinite; }
+  .modal-title { font-size: 15px; font-weight: 800; }
+  .modal-text { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-height: 720px) {
+    .mode-hint { display: none; }
+    .scene { height: clamp(350px, 49vh, 470px); margin-top: 9px; }
+    .topbar { padding-bottom: 8px; }
+    .actions { margin-top: 10px; }
+  }
+  @media (min-width: 560px) {
+    .app { padding-left: 22px; padding-right: 22px; }
+    .brand h1 { font-size: 20px; }
+    .front-term { font-size: clamp(34px, 5vw, 46px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .progress-fill, .toast, .import-btn, .grade-btn, .nav-btn, .flip-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">RC</div>
+      <div>
+        <h1>Review Cards</h1>
+        <p id="deckSubtitle">Слова из ревью · Михеев</p>
+      </div>
+    </div>
+    <button class="import-btn" id="importBtn" type="button"><span>＋</span>Импорт .docx</button>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="Статистика">
+      <div class="stat"><span class="stat-value" id="totalCount">0</span><span class="stat-label">в колоде</span></div>
+      <div class="stat known"><span class="stat-value" id="knownCount">0</span><span class="stat-label">знаю</span></div>
+      <div class="stat again"><span class="stat-value" id="againCount">0</span><span class="stat-label">повторить</span></div>
+    </section>
+
+    <div class="mode-row">
+      <div class="segmented" role="tablist" aria-label="Режим карточек">
+        <button class="seg-btn active" id="modeEn" data-mode="en-ru" type="button" role="tab" aria-selected="true"><b>EN</b><span>→ RU</span></button>
+        <button class="seg-btn" id="modeRu" data-mode="ru-en" type="button" role="tab" aria-selected="false"><b>RU</b><span>→ EN</span></button>
+      </div>
+      <button class="icon-btn" id="shuffleBtn" type="button" title="Перемешать карточки" aria-label="Перемешать карточки">⇄</button>
+    </div>
+    <p class="mode-hint" id="modeHint"></p>
+
+    <div class="progress-block">
+      <div class="progress-meta"><span id="cardCounter">Карточка 1 из 1</span><span id="progressPercent">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <section class="scene" id="scene" aria-live="polite">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Карточка. Нажмите, чтобы перевернуть">
+        <div class="card-face card-front">
+          <div class="front-orb orb-a"></div>
+          <div class="front-orb orb-b"></div>
+          <div class="face-top">
+            <span class="pill" id="frontPill">ТЕРМИН · ENGLISH</span>
+            <span class="card-index" id="frontIndex">01</span>
+          </div>
+          <div class="front-body">
+            <div class="front-kicker" id="frontKicker">English term</div>
+            <div class="front-term" id="frontTerm">—</div>
+          </div>
+          <div class="flip-hint"><span class="tap-icon" aria-hidden="true">↻</span>Нажмите, чтобы увидеть ответ</div>
+        </div>
+
+        <div class="card-face card-back">
+          <div class="face-top">
+            <span class="pill pill-dark" id="backPill">ОТВЕТ</span>
+            <span class="card-index" id="backIndex">01</span>
+          </div>
+          <div class="scroll-cue" id="scrollCue" aria-hidden="true">↓ Прокрутите, чтобы прочитать всё</div>
+          <div class="back-scroll" id="backScroll">
+            <div class="answer-block answer-primary">
+              <div class="block-label" id="primaryLabel">Перевод</div>
+              <div class="answer-term" id="primaryText">—</div>
+            </div>
+            <div class="divider"></div>
+            <div class="answer-block">
+              <div class="block-label"><span class="dot dot-ru"></span>Определение · русский</div>
+              <div class="def-text" id="defRu">—</div>
+            </div>
+            <div class="divider"></div>
+            <div class="answer-block">
+              <div class="block-label"><span class="dot dot-en"></span>Definition · English</div>
+              <div class="def-text def-en" id="defEn">—</div>
+            </div>
+          </div>
+          <div class="back-foot">↻ Нажмите, чтобы вернуться к термину</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="Действия с карточкой">
+      <div class="grade-row">
+        <button class="grade-btn again" id="againBtn" type="button" aria-pressed="false">
+          <span class="grade-icon" aria-hidden="true">↺</span>
+          <span><b>Ещё раз</b><small>вернуться позже</small></span>
+        </button>
+        <button class="grade-btn known" id="knownBtn" type="button" aria-pressed="false">
+          <span class="grade-icon" aria-hidden="true">✓</span>
+          <span><b>Знаю</b><small>больше не показывать</small></span>
+        </button>
+      </div>
+      <div class="nav-row">
+        <button class="nav-btn" id="prevBtn" type="button" aria-label="Предыдущая карточка">←</button>
+        <button class="flip-btn" id="flipBtn" type="button"><span aria-hidden="true">↻</span>Перевернуть</button>
+        <button class="nav-btn" id="nextBtn" type="button" aria-label="Следующая карточка">→</button>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <button class="text-btn" id="resetProgressBtn" type="button">Сбросить прогресс</button>
+      <span class="footer-dot" aria-hidden="true">•</span>
+      <button class="text-btn" id="resetDeckBtn" type="button">Вернуть исходный документ</button>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="importModal" hidden>
+  <div class="modal-card">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="modal-title">Читаю документ…</div>
+    <p class="modal-text">Ищу таблицу со словами, переводом и определениями. Это займёт пару секунд.</p>
+  </div>
+</div>
+
+<script>
+const BUNDLED_CARDS = /*__CARDS__*/ [];
+const STORAGE_KEY = 'review_cards_web_v1';
+
+let cards = [];
+let mode = 'en-ru';
+let deck = [];
+let index = 0;
+let flipped = false;
+let known = new Set();
+let again = new Set();
+let toastTimer = null;
+let suppressClick = false;
+let dragStart = null;
+let lastTapStart = null;
+let lastBackScrollAt = 0;
+
+const $ = (id) => document.getElementById(id);
+
+function parseJsonSafe(text) {
+  try { return JSON.parse(text); } catch (e) { return null; }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      mode: mode,
+      known: Array.from(known),
+      again: Array.from(again),
+      deck: deck,
+      index: index
+    }));
+  } catch (e) { /* localStorage может быть недоступен — не критично */ }
+}
+
+function hasCard(id) {
+  return cards.some((c) => c.id === id);
+}
+
+function loadInitialCards() {
+  let custom = null;
+  try {
+    if (window.Android && Android.loadCards) {
+      const raw = Android.loadCards();
+      if (raw) custom = parseJsonSafe(raw);
+    }
+  } catch (e) { custom = null; }
+
+  if (Array.isArray(custom) && custom.length) {
+    cards = custom;
+    $('deckSubtitle').textContent = 'Импортированный документ · ' + cards.length + ' слов';
+  } else {
+    cards = BUNDLED_CARDS.slice();
+    $('deckSubtitle').textContent = 'Слова из ревью · Михеев';
+  }
+
+  const saved = parseJsonSafe(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+  known = new Set((saved.known || []).filter(hasCard));
+  again = new Set((saved.again || []).filter(hasCard));
+  mode = saved.mode === 'ru-en' ? 'ru-en' : 'en-ru';
+
+  deck = cards.map((c) => c.id);
+  if (Array.isArray(saved.deck) && saved.deck.length === cards.length &&
+      saved.deck.every(hasCard) && new Set(saved.deck).size === cards.length) {
+    deck = saved.deck.slice();
+  }
+  index = (typeof saved.index === 'number' && saved.index >= 0 && saved.index < deck.length)
+    ? Math.floor(saved.index) : 0;
+  flipped = false;
+  renderAll();
+  const hash = location.hash || '';
+  if (hash.indexOf('ru') >= 0) {
+    mode = 'ru-en';
+    renderAll();
+  }
+  if (hash.indexOf('answer') >= 0) {
+    if (hash.indexOf('test') >= 0) document.body.classList.add('no-anim');
+    flipCard(true);
+    if (hash.indexOf('test') >= 0 && hash.indexOf('scroll') >= 0) {
+      setTimeout(function () {
+        const bs = $('backScroll');
+        bs.scrollTop = bs.scrollHeight;
+        bs.dispatchEvent(new Event('scroll'));
+      }, 500);
+    }
+  }
+}
+
+function currentCard() {
+  const id = deck[index];
+  return cards.find((c) => c.id === id) || cards[0];
+}
+
+function pad2(n) {
+  return n < 10 ? '0' + n : String(n);
+}
+
+function setTermClass(el, text, longAt, xlongAt) {
+  const len = (text || '').length;
+  el.className = el.className.replace(/\s*term-(long|xlong)/g, '');
+  if (len > xlongAt) el.classList.add('term-xlong');
+  else if (len > longAt) el.classList.add('term-long');
+}
+
+function renderMode() {
+  const en = mode === 'en-ru';
+  $('modeEn').classList.toggle('active', en);
+  $('modeRu').classList.toggle('active', !en);
+  $('modeEn').setAttribute('aria-selected', en ? 'true' : 'false');
+  $('modeRu').setAttribute('aria-selected', !en ? 'true' : 'false');
+  $('modeHint').textContent = en
+    ? 'На лицевой стороне — термин на английском. На обороте — перевод и оба определения.'
+    : 'На лицевой стороне — термин на русском. На обороте — английский эквивалент и оба определения.';
+}
+
+function renderStats() {
+  $('totalCount').textContent = cards.length;
+  $('knownCount').textContent = cards.filter((c) => known.has(c.id)).length;
+  $('againCount').textContent = cards.filter((c) => again.has(c.id)).length;
+}
+
+function updateProgress() {
+  const total = Math.max(deck.length, 1);
+  const pos = Math.min(index + 1, total);
+  $('cardCounter').textContent = 'Карточка ' + pos + ' из ' + total;
+  const pct = Math.round((pos / total) * 100);
+  $('progressPercent').textContent = pct + '%';
+  $('progressFill').style.width = pct + '%';
+}
+
+function renderCard() {
+  if (!cards.length) return;
+  const c = currentCard();
+  const en = mode === 'en-ru';
+  const front = en ? c.en : c.ru;
+  const primary = en ? c.ru : c.en;
+  const num = pad2(index + 1);
+
+  $('frontPill').textContent = en ? 'ТЕРМИН · ENGLISH' : 'ТЕРМИН · РУССКИЙ';
+  $('frontKicker').textContent = en ? 'English term' : 'Russian term';
+  $('frontTerm').textContent = front || '—';
+  $('frontTerm').className = 'front-term';
+  setTermClass($('frontTerm'), front, 34, 74);
+  $('frontIndex').textContent = num;
+  $('backIndex').textContent = num;
+
+  $('primaryLabel').textContent = en ? 'Перевод' : 'English term';
+  $('primaryText').textContent = primary || '—';
+  $('primaryText').className = 'answer-term';
+  setTermClass($('primaryText'), primary, 44, 95);
+  $('defRu').textContent = c.defRu || '—';
+  $('defEn').textContent = c.defEn || '—';
+
+  $('card').classList.toggle('flipped', flipped);
+  $('card').setAttribute('aria-label', flipped
+    ? 'Ответ. Нажмите, чтобы вернуться к термину'
+    : 'Карточка. Нажмите, чтобы перевернуть');
+
+  const isKnown = known.has(c.id);
+  const isAgain = again.has(c.id);
+  $('knownBtn').classList.toggle('active', isKnown);
+  $('knownBtn').setAttribute('aria-pressed', isKnown ? 'true' : 'false');
+  $('againBtn').classList.toggle('active', isAgain);
+  $('againBtn').setAttribute('aria-pressed', isAgain ? 'true' : 'false');
+
+  updateProgress();
+  if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
+  else setTimeout(updateScrollCue, 0);
+}
+
+function renderAll() {
+  renderMode();
+  renderStats();
+  renderCard();
+  saveState();
+}
+
+function flipCard(force) {
+  if (!cards.length) return;
+  flipped = typeof force === 'boolean' ? force : !flipped;
+  $('card').classList.toggle('flipped', flipped);
+  $('card').setAttribute('aria-label', flipped
+    ? 'Ответ. Нажмите, чтобы вернуться к термину'
+    : 'Карточка. Нажмите, чтобы перевернуть');
+  if (flipped) {
+    $('backScroll').scrollTop = 0;
+    lastBackScrollAt = 0;
+  }
+  if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
+  else setTimeout(updateScrollCue, 0);
+}
+
+function updateScrollCue() {
+  const bs = $('backScroll');
+  const back = bs.parentElement;
+  const canScroll = bs.scrollHeight > bs.clientHeight + 4;
+  const atEnd = bs.scrollTop + bs.clientHeight >= bs.scrollHeight - 6;
+  back.classList.toggle('can-scroll', canScroll);
+  back.classList.toggle('at-end', atEnd);
+}
+
+function goTo(step) {
+  if (!deck.length) return;
+  index = (index + step + deck.length) % deck.length;
+  flipped = false;
+  renderAll();
+}
+
+function markCard(knowIt) {
+  if (!cards.length) return;
+  const c = currentCard();
+  if (knowIt) {
+    known.add(c.id);
+    again.delete(c.id);
+  } else {
+    again.add(c.id);
+    known.delete(c.id);
+  }
+  flipped = false;
+  if (deck.length > 1) index = (index + 1) % deck.length;
+  renderAll();
+  showToast(knowIt ? 'Отмечено: знаю' : 'Отмечено: вернуться позже');
+}
+
+function setMode(nextMode) {
+  if (nextMode !== 'en-ru' && nextMode !== 'ru-en') return;
+  if (mode === nextMode) return;
+  mode = nextMode;
+  flipped = false;
+  renderAll();
+}
+
+function shuffleDeck() {
+  const a = deck.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  deck = a;
+  index = 0;
+  flipped = false;
+  renderAll();
+  showToast('Карточки перемешаны');
+}
+
+function resetProgress() {
+  known.clear();
+  again.clear();
+  index = 0;
+  flipped = false;
+  renderAll();
+  showToast('Прогресс сброшен');
+}
+
+function restoreBundledDeck() {
+  try { if (window.Android && Android.resetCards) Android.resetCards(); } catch (e) { }
+  cards = BUNDLED_CARDS.slice();
+  deck = cards.map((c) => c.id);
+  known.clear();
+  again.clear();
+  index = 0;
+  flipped = false;
+  $('deckSubtitle').textContent = 'Слова из ревью · Михеев';
+  renderAll();
+  showToast('Возвращён исходный документ: ' + cards.length + ' слов');
+}
+
+function showToast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function startImport() {
+  if (window.Android && Android.importDocx) {
+    $('importModal').hidden = false;
+    Android.importDocx();
+  } else {
+    showToast('Импорт .docx доступен в установленном приложении');
+  }
+}
+
+window.onCardsImported = function (payload) {
+  $('importModal').hidden = true;
+  try {
+    const arr = typeof payload === 'string' ? JSON.parse(payload) : payload;
+    if (!Array.isArray(arr) || !arr.length) throw new Error('В документе не найдено карточек');
+    cards = arr.map((c, i) => ({
+      id: i + 1,
+      en: String(c.en || ''),
+      ru: String(c.ru || ''),
+      defEn: String(c.defEn || ''),
+      defRu: String(c.defRu || '')
+    })).filter((c) => c.en && c.ru);
+    if (!cards.length) throw new Error('В таблице нет строк со словом и переводом');
+    deck = cards.map((c) => c.id);
+    known.clear();
+    again.clear();
+    index = 0;
+    flipped = false;
+    $('deckSubtitle').textContent = 'Импортированный документ · ' + cards.length + ' слов';
+    renderAll();
+    showToast('Загружено карточек: ' + cards.length);
+  } catch (e) {
+    showToast('Ошибка импорта: ' + (e.message || 'неверный формат'));
+  }
+};
+
+window.onImportError = function (message) {
+  $('importModal').hidden = true;
+  showToast(message || 'Не удалось прочитать документ');
+};
+
+window.onImportCancelled = function () {
+  $('importModal').hidden = true;
+};
+
+function bindEvents() {
+  $('card').addEventListener('click', function (e) {
+    if (suppressClick) return;
+    if (lastTapStart && Math.hypot(e.clientX - lastTapStart.x, e.clientY - lastTapStart.y) > 12) return;
+    if (e.target && e.target.closest && e.target.closest('#backScroll') && Date.now() - lastBackScrollAt < 350) return;
+    const sel = window.getSelection && String(window.getSelection());
+    if (sel) return;
+    flipCard();
+  });
+
+  $('card').addEventListener('pointerdown', function (e) {
+    dragStart = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    lastTapStart = { x: e.clientX, y: e.clientY };
+  });
+
+  window.addEventListener('pointerup', function (e) {
+    if (!dragStart) return;
+    const dx = e.clientX - dragStart.x;
+    const dy = e.clientY - dragStart.y;
+    dragStart = null;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      suppressClick = true;
+      goTo(dx < 0 ? 1 : -1);
+      setTimeout(() => { suppressClick = false; }, 360);
+    }
+  });
+
+  window.addEventListener('pointercancel', function () {
+    dragStart = null;
+  });
+
+  $('backScroll').addEventListener('scroll', function () {
+    lastBackScrollAt = Date.now();
+    updateScrollCue();
+  }, { passive: true });
+
+  window.addEventListener('resize', function () {
+    if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
+    else setTimeout(updateScrollCue, 0);
+  });
+
+  $('flipBtn').addEventListener('click', function () { flipCard(); });
+  $('prevBtn').addEventListener('click', function () { goTo(-1); });
+  $('nextBtn').addEventListener('click', function () { goTo(1); });
+  $('knownBtn').addEventListener('click', function () { markCard(true); });
+  $('againBtn').addEventListener('click', function () { markCard(false); });
+  $('shuffleBtn').addEventListener('click', shuffleDeck);
+  $('importBtn').addEventListener('click', startImport);
+  $('resetProgressBtn').addEventListener('click', resetProgress);
+  $('resetDeckBtn').addEventListener('click', restoreBundledDeck);
+
+  $('modeEn').addEventListener('click', function () { setMode('en-ru'); });
+  $('modeRu').addEventListener('click', function () { setMode('ru-en'); });
+
+  window.addEventListener('keydown', function (e) {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      flipCard();
+    } else if (e.code === 'ArrowRight') {
+      goTo(1);
+    } else if (e.code === 'ArrowLeft') {
+      goTo(-1);
+    } else if (e.key === '1') {
+      markCard(false);
+    } else if (e.key === '2') {
+      markCard(true);
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function () {
+    bindEvents();
+    loadInitialCards();
+  });
+} else {
+  bindEvents();
+  loadInitialCards();
+}
+</script>
+</body>
+</html>
