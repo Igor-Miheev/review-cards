@@ -75,7 +75,6 @@ copy /y "%ROOT%ReviewCards v.2.apk" "%USERPROFILE%\Desktop\ReviewCards v.2.apk" 
 for %%F in ("%ROOT%ReviewCards v.2.apk") do echo APK_SIZE=%%~zF >> "%LOG%"
 "%PY%" "%ROOT%inspect_apk.py" >> "%LOG%" 2>&1
 "%PY%" "%ROOT%pack_release.py" >> "%LOG%" 2>&1
-if exist "%ROOT%publish.ps1" powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%publish.ps1" >> "%LOG%" 2>&1
 echo === BUILD_SUCCESS === >> "%LOG%"
 exit /b 0
 
