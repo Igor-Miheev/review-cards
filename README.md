@@ -4,13 +4,13 @@ Android-приложение для заучивания слов из доку�
 
 ## Скачать
 
-**[ReviewCards v.2.apk](https://github.com/Igor-Miheev/review-cards/releases/download/v2.0/ReviewCards.v.2.apk)** — готовая сборка для Android 7.0+.
+**[ReviewCards v.2.1.apk](https://github.com/Igor-Miheev/review-cards/releases/download/v2.1/ReviewCards.v.2.1.apk)** — готовая сборка для Android 7.0+.
 
 Исходный код: [github.com/Igor-Miheev/review-cards](https://github.com/Igor-Miheev/review-cards)
 
 ## Установка
 
-1. Перекиньте `ReviewCards v.2.apk` на телефон (Android 7.0 и выше).
+1. Перекиньте `ReviewCards v.2.1.apk` на телефон (Android 7.0 и выше).
 2. Откройте файл на телефоне и разрешите установку из неизвестных источников.
 3. Запустите приложение **Review Cards**.
 
@@ -45,4 +45,4 @@ Android-приложение для заучивания слов из доку�
 build.cmd
 ```
 
-Нужны JDK 17 и Android SDK Build-Tools 34 / Platform 34 (скрипт `install_tools.ps1` скачивает их в папку `tools`). Результат: `ReviewCards v.2.apk` и копия на рабочем столе.
+Нужны JDK 17 и Android SDK Build-Tools 34 / Platform 34 (скрипт `install_tools.ps1` скачивает их в папку `tools`). Результат: `ReviewCards v.2.1.apk` и копия на рабочем столе.

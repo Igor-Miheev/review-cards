@@ -5,7 +5,7 @@ import re
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-APK = os.path.join(HERE, "ReviewCards v.2.apk")
+APK = os.path.join(HERE, "ReviewCards v.2.1.apk")
 out = []
 z = zipfile.ZipFile(APK)
 names = z.namelist()

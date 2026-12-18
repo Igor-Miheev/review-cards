@@ -116,6 +116,20 @@
   }
   .card.flipped { transform: rotateY(180deg); }
   body.no-anim .card { transition: none !important; }
+  .card.show-back {
+    transform: none !important;
+    transition: none !important;
+    transform-style: flat;
+    -webkit-transform-style: flat;
+  }
+  .card.instant { transition: none !important; }
+  .card.show-back .card-front { visibility: hidden; pointer-events: none; }
+  .card.show-back .card-back {
+    transform: none !important;
+    -webkit-transform: none !important;
+    visibility: visible;
+    pointer-events: auto;
+  }
   .card-face {
     position: absolute; inset: 0; border-radius: 28px; overflow: hidden;
     -webkit-backface-visibility: hidden; backface-visibility: hidden;
@@ -374,6 +388,7 @@ let suppressClick = false;
 let dragStart = null;
 let lastTapStart = null;
 let lastBackScrollAt = 0;
+let settleTimer = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -512,6 +527,7 @@ function renderCard() {
   $('defEn').textContent = c.defEn || '—';
 
   $('card').classList.toggle('flipped', flipped);
+  if (!flipped) $('card').classList.remove('show-back');
   $('card').setAttribute('aria-label', flipped
     ? 'Ответ. Нажмите, чтобы вернуться к термину'
     : 'Карточка. Нажмите, чтобы перевернуть');
@@ -537,15 +553,46 @@ function renderAll() {
 
 function flipCard(force) {
   if (!cards.length) return;
-  flipped = typeof force === 'boolean' ? force : !flipped;
-  $('card').classList.toggle('flipped', flipped);
-  $('card').setAttribute('aria-label', flipped
+  const card = $('card');
+  const next = typeof force === 'boolean' ? force : !flipped;
+  if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
+  flipped = next;
+  card.setAttribute('aria-label', flipped
     ? 'Ответ. Нажмите, чтобы вернуться к термину'
     : 'Карточка. Нажмите, чтобы перевернуть');
   if (flipped) {
     $('backScroll').scrollTop = 0;
     lastBackScrollAt = 0;
+    if (card.classList.contains('show-back')) {
+      if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
+      return;
+    }
+    card.classList.remove('show-back');
+    void card.offsetWidth;
+    card.classList.add('flipped');
+    if (document.body.classList.contains('no-anim')) {
+      card.classList.add('show-back');
+    } else {
+      settleTimer = setTimeout(settleBackCard, 680);
+    }
+  } else {
+    if (card.classList.contains('show-back')) {
+      card.classList.add('instant');
+      card.classList.remove('show-back');
+      void card.offsetWidth;
+      card.classList.remove('instant');
+      void card.offsetWidth;
+    }
+    card.classList.remove('flipped');
   }
+  if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
+  else setTimeout(updateScrollCue, 0);
+}
+
+function settleBackCard() {
+  if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; }
+  if (!flipped) return;
+  $('card').classList.add('show-back');
   if (window.requestAnimationFrame) requestAnimationFrame(updateScrollCue);
   else setTimeout(updateScrollCue, 0);
 }
@@ -678,6 +725,10 @@ window.onImportCancelled = function () {
 };
 
 function bindEvents() {
+  $('card').addEventListener('transitionend', function (e) {
+    if (e.target === $('card') && e.propertyName === 'transform' && flipped) settleBackCard();
+  });
+
   $('card').addEventListener('click', function (e) {
     if (suppressClick) return;
     if (lastTapStart && Math.hypot(e.clientX - lastTapStart.x, e.clientY - lastTapStart.y) > 12) return;

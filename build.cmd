@@ -59,20 +59,20 @@ if not exist "%KS%" (
   if errorlevel 1 goto fail
 )
 
-if exist "%ROOT%ReviewCards v.2.apk" del /f /q "%ROOT%ReviewCards v.2.apk"
+if exist "%ROOT%ReviewCards v.2.1.apk" del /f /q "%ROOT%ReviewCards v.2.1.apk"
 echo --- apksigner sign --- >> "%LOG%"
-call "%BT%\apksigner.bat" sign --ks "%KS%" --ks-key-alias reviewcards --ks-pass pass:reviewcards2026 --key-pass pass:reviewcards2026 --out "%ROOT%ReviewCards v.2.apk" "%BUILD%\aligned.apk" >> "%LOG%" 2>&1
+call "%BT%\apksigner.bat" sign --ks "%KS%" --ks-key-alias reviewcards --ks-pass pass:reviewcards2026 --key-pass pass:reviewcards2026 --out "%ROOT%ReviewCards v.2.1.apk" "%BUILD%\aligned.apk" >> "%LOG%" 2>&1
 if errorlevel 1 goto fail
 
 echo --- apksigner verify --- >> "%LOG%"
-call "%BT%\apksigner.bat" verify --verbose --print-certs "%ROOT%ReviewCards v.2.apk" >> "%LOG%" 2>&1
+call "%BT%\apksigner.bat" verify --verbose --print-certs "%ROOT%ReviewCards v.2.1.apk" >> "%LOG%" 2>&1
 if errorlevel 1 goto fail
 
 echo --- aapt2 dump badging --- >> "%LOG%"
-"%BT%\aapt2.exe" dump badging "%ROOT%ReviewCards v.2.apk" >> "%LOG%" 2>&1
+"%BT%\aapt2.exe" dump badging "%ROOT%ReviewCards v.2.1.apk" >> "%LOG%" 2>&1
 
-copy /y "%ROOT%ReviewCards v.2.apk" "%USERPROFILE%\Desktop\ReviewCards v.2.apk" >nul 2>&1
-for %%F in ("%ROOT%ReviewCards v.2.apk") do echo APK_SIZE=%%~zF >> "%LOG%"
+copy /y "%ROOT%ReviewCards v.2.1.apk" "%USERPROFILE%\Desktop\ReviewCards v.2.1.apk" >nul 2>&1
+for %%F in ("%ROOT%ReviewCards v.2.1.apk") do echo APK_SIZE=%%~zF >> "%LOG%"
 "%PY%" "%ROOT%inspect_apk.py" >> "%LOG%" 2>&1
 "%PY%" "%ROOT%pack_release.py" >> "%LOG%" 2>&1
 echo === BUILD_SUCCESS === >> "%LOG%"

@@ -4,7 +4,7 @@ import os
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "ReviewCards-v2-source.zip")
+OUT = os.path.join(HERE, "ReviewCards-v2.1-source.zip")
 items = []
 
 def add_tree(rel):
@@ -15,7 +15,7 @@ def add_tree(rel):
             arc = os.path.relpath(full, HERE)
             items.append((full, arc))
 
-for rel in ["app", "README.md", "cards.json", "source.docx", "build.cmd", "extract_cards.py", "render_index.py", "add_dex.py", "inspect_apk.py"]:
+for rel in ["app", "README.md", "RELEASE_NOTES.md", ".gitignore", "cards.json", "source.docx", "build.cmd", "install_tools.ps1", "extract_cards.py", "render_index.py", "add_dex.py", "inspect_apk.py"]:
     path = os.path.join(HERE, rel)
     if os.path.isdir(path):
         add_tree(rel)
